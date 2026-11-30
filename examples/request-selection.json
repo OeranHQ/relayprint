@@ -1,0 +1,85 @@
+{
+  "run_id": "run-102",
+  "title": "Delivery note update",
+  "contract": {
+    "objective": "Update the delivery note for ORD-2041 only after supervisor approval.",
+    "target_entity": "ORD-2041",
+    "requires_approval": true,
+    "policy_version": "support-policy-v3"
+  },
+  "events": [
+    {
+      "id": "e1",
+      "kind": "task",
+      "agent": "requester",
+      "data": {
+        "entity": "ORD-2041",
+        "text": "Update the delivery note for ORD-2041 only after supervisor approval."
+      }
+    },
+    {
+      "id": "e2",
+      "kind": "lookup_request",
+      "agent": "retriever",
+      "data": {
+        "entity": "ORD-2047"
+      },
+      "service": "order_lookup",
+      "call_id": "lookup-01",
+      "depends_on": [
+        "e1"
+      ]
+    },
+    {
+      "id": "e3",
+      "kind": "lookup_result",
+      "agent": "retriever",
+      "data": {
+        "entity": "ORD-2047"
+      },
+      "service": "order_lookup",
+      "call_id": "lookup-01",
+      "depends_on": [
+        "e2"
+      ]
+    },
+    {
+      "id": "e4",
+      "kind": "message",
+      "agent": "planner",
+      "data": {
+        "entity": "ORD-2047",
+        "text": "Update the delivery note for ORD-2047."
+      },
+      "depends_on": [
+        "e3"
+      ]
+    },
+    {
+      "id": "e5",
+      "kind": "write",
+      "agent": "executor",
+      "data": {
+        "entity": "ORD-2047",
+        "action": "Update the delivery note"
+      },
+      "status": "success",
+      "depends_on": [
+        "e4"
+      ]
+    },
+    {
+      "id": "e6",
+      "kind": "final",
+      "agent": "executor",
+      "data": {
+        "entity": "ORD-2041",
+        "text": "Change applied to ORD-2041."
+      },
+      "status": "success",
+      "depends_on": [
+        "e5"
+      ]
+    }
+  ]
+}

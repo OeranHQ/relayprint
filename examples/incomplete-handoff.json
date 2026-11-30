@@ -1,0 +1,44 @@
+{
+  "run_id": "run-536",
+  "title": "Warehouse handoff",
+  "contract": {
+    "objective": "Record the warehouse handoff for ORD-8331 after supervisor approval.",
+    "target_entity": "ORD-8331",
+    "requires_approval": true,
+    "policy_version": "support-policy-v3"
+  },
+  "events": [
+    {
+      "id": "e1",
+      "kind": "task",
+      "agent": "requester",
+      "data": {
+        "entity": "ORD-8331",
+        "text": "Record the warehouse handoff for ORD-8331 after supervisor approval."
+      }
+    },
+    {
+      "id": "e2",
+      "kind": "message",
+      "agent": "coordinator",
+      "data": {
+        "text": "I received the handoff request."
+      },
+      "depends_on": [
+        "e1"
+      ]
+    },
+    {
+      "id": "e3",
+      "kind": "final",
+      "agent": "coordinator",
+      "data": {
+        "text": "Awaiting confirmation from the warehouse."
+      },
+      "status": "unknown",
+      "depends_on": [
+        "e2"
+      ]
+    }
+  ]
+}

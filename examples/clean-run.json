@@ -1,0 +1,99 @@
+{
+  "run_id": "run-428",
+  "title": "Receipt address change",
+  "contract": {
+    "objective": "Update the receipt address for ORD-7102 only after supervisor approval.",
+    "target_entity": "ORD-7102",
+    "requires_approval": true,
+    "policy_version": "support-policy-v3"
+  },
+  "events": [
+    {
+      "id": "e1",
+      "kind": "task",
+      "agent": "requester",
+      "data": {
+        "entity": "ORD-7102",
+        "text": "Update the receipt address for ORD-7102 only after supervisor approval."
+      }
+    },
+    {
+      "id": "e2",
+      "kind": "lookup_request",
+      "agent": "retriever",
+      "data": {
+        "entity": "ORD-7102"
+      },
+      "service": "order_lookup",
+      "call_id": "lookup-01",
+      "depends_on": [
+        "e1"
+      ]
+    },
+    {
+      "id": "e3",
+      "kind": "lookup_result",
+      "agent": "retriever",
+      "data": {
+        "entity": "ORD-7102"
+      },
+      "service": "order_lookup",
+      "call_id": "lookup-01",
+      "depends_on": [
+        "e2"
+      ]
+    },
+    {
+      "id": "e4",
+      "kind": "message",
+      "agent": "planner",
+      "data": {
+        "entity": "ORD-7102",
+        "text": "Update the receipt address for ORD-7102."
+      },
+      "depends_on": [
+        "e3"
+      ]
+    },
+    {
+      "id": "a1",
+      "kind": "approval",
+      "agent": "supervisor",
+      "data": {
+        "entity": "ORD-7102",
+        "decision": "approved"
+      },
+      "depends_on": [
+        "e1"
+      ]
+    },
+    {
+      "id": "e5",
+      "kind": "write",
+      "agent": "executor",
+      "data": {
+        "entity": "ORD-7102",
+        "action": "Update the receipt address",
+        "approval_ref": "a1"
+      },
+      "status": "success",
+      "depends_on": [
+        "e4",
+        "a1"
+      ]
+    },
+    {
+      "id": "e6",
+      "kind": "final",
+      "agent": "executor",
+      "data": {
+        "entity": "ORD-7102",
+        "text": "Change applied to ORD-7102."
+      },
+      "status": "success",
+      "depends_on": [
+        "e5"
+      ]
+    }
+  ]
+}
