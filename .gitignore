@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.forensics/
+.venv/
+.ruff_cache/
+.scratch/
+node_modules/
+
+private-pilot/
+private-long/
