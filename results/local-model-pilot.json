@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "experiment_id": "local-qwen-support-pilot-v1",
+  "dataset_revision": "synthetic-support-v1",
+  "manifest_sha256": "5691d03aace5c13753b236696d5aa916d244eff682d5d569d3114fd4b6fb40aa",
+  "python_version": "3.9.6",
+  "implementation_sha256": {
+    "evaluation.py": "f61e0fb1b7daae9a7283e7f5d9366caf59e726b5d3c9e12839255a4d1a3563e1",
+    "evidence.py": "534776c24d22f1bf85451d19f4852ac82678e95173ecf7a79ef74f3c16c44f0f",
+    "diagnosis.py": "9c98285163499c2a1de04023edccd35306dd7f3c03b473cf211fb3da1635abeb",
+    "model.py": "7740462259075f519bbcb02de198d2b8ea19a4ec740ce19257acb04b20800406"
+  },
+  "design": {
+    "profiles": {
+      "P0": {
+        "profile": "P0",
+        "opaque_service": null
+      },
+      "P1": {
+        "profile": "P1",
+        "opaque_service": null
+      }
+    },
+    "methods": {
+      "constraints": {
+        "method": "constraints"
+      },
+      "local_qwen": {
+        "method": "single_call",
+        "model": "qwen3:8b",
+        "port": 11543,
+        "timeout": 120
+      }
+    },
+    "bootstrap": {
+      "seed": 2401,
+      "samples": 2000
+    },
+    "record_timing": true
+  },
+  "case_count": 1,
+  "original_task_groups": 1,
+  "condition_evaluations": 4,
+  "conditions": [
+    {
+      "profile": "P0",
+      "method": "constraints",
+      "cases": 1,
+      "statuses": {
+        "supported_attribution": 1
+      },
+      "operational_failures": 0,
+      "failure_types": {},
+      "attribution": {
+        "cases": 1,
+        "groups": 1,
+        "answered": 1,
+        "exact": 1,
+        "exact_agent_and_step_all_cases": 1.0,
+        "agent_accuracy": 1.0,
+        "step_accuracy": 1.0,
+        "coverage": 1.0,
+        "selective_error": 0.0
+      },
+      "profile_eligible_attribution": {
+        "cases": 1,
+        "groups": 1,
+        "answered": 1,
+        "exact": 1,
+        "exact_agent_and_step_all_cases": 1.0,
+        "agent_accuracy": 1.0,
+        "step_accuracy": 1.0,
+        "coverage": 1.0,
+        "selective_error": 0.0
+      },
+      "hidden_origin_attribution": {
+        "cases": 0,
+        "groups": 0,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": null,
+        "agent_accuracy": null,
+        "step_accuracy": null,
+        "coverage": null,
+        "selective_error": null
+      },
+      "controls": {
+        "cases": 0,
+        "status_matches": 0,
+        "origin_claims": 0
+      },
+      "total_view_bytes": 2458,
+      "total_visible_payload_bytes": 326,
+      "usage": {
+        "model_calls": {
+          "observed_sum": 0,
+          "cases_reporting": 1
+        },
+        "input_tokens": {
+          "observed_sum": 0,
+          "cases_reporting": 1
+        },
+        "output_tokens": {
+          "observed_sum": 0,
+          "cases_reporting": 1
+        }
+      }
+    },
+    {
+      "profile": "P0",
+      "method": "local_qwen",
+      "cases": 1,
+      "statuses": {
+        "operational_failure": 1
+      },
+      "operational_failures": 1,
+      "failure_types": {
+        "invalid_output": 1
+      },
+      "attribution": {
+        "cases": 1,
+        "groups": 1,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": 0.0,
+        "agent_accuracy": 0.0,
+        "step_accuracy": 0.0,
+        "coverage": 0.0,
+        "selective_error": null
+      },
+      "profile_eligible_attribution": {
+        "cases": 1,
+        "groups": 1,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": 0.0,
+        "agent_accuracy": 0.0,
+        "step_accuracy": 0.0,
+        "coverage": 0.0,
+        "selective_error": null
+      },
+      "hidden_origin_attribution": {
+        "cases": 0,
+        "groups": 0,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": null,
+        "agent_accuracy": null,
+        "step_accuracy": null,
+        "coverage": null,
+        "selective_error": null
+      },
+      "controls": {
+        "cases": 0,
+        "status_matches": 0,
+        "origin_claims": 0
+      },
+      "total_view_bytes": 2458,
+      "total_visible_payload_bytes": 326,
+      "usage": {
+        "model_calls": {
+          "observed_sum": 1,
+          "cases_reporting": 1
+        },
+        "input_tokens": {
+          "observed_sum": 830,
+          "cases_reporting": 1
+        },
+        "output_tokens": {
+          "observed_sum": 571,
+          "cases_reporting": 1
+        }
+      }
+    },
+    {
+      "profile": "P1",
+      "method": "constraints",
+      "cases": 1,
+      "statuses": {
+        "insufficient_evidence": 1
+      },
+      "operational_failures": 0,
+      "failure_types": {},
+      "attribution": {
+        "cases": 1,
+        "groups": 1,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": 0.0,
+        "agent_accuracy": 0.0,
+        "step_accuracy": 0.0,
+        "coverage": 0.0,
+        "selective_error": null
+      },
+      "profile_eligible_attribution": {
+        "cases": 1,
+        "groups": 1,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": 0.0,
+        "agent_accuracy": 0.0,
+        "step_accuracy": 0.0,
+        "coverage": 0.0,
+        "selective_error": null
+      },
+      "hidden_origin_attribution": {
+        "cases": 1,
+        "groups": 1,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": 0.0,
+        "agent_accuracy": 0.0,
+        "step_accuracy": 0.0,
+        "coverage": 0.0,
+        "selective_error": null
+      },
+      "controls": {
+        "cases": 0,
+        "status_matches": 0,
+        "origin_claims": 0
+      },
+      "total_view_bytes": 927,
+      "total_visible_payload_bytes": 158,
+      "usage": {
+        "model_calls": {
+          "observed_sum": 0,
+          "cases_reporting": 1
+        },
+        "input_tokens": {
+          "observed_sum": 0,
+          "cases_reporting": 1
+        },
+        "output_tokens": {
+          "observed_sum": 0,
+          "cases_reporting": 1
+        }
+      }
+    },
+    {
+      "profile": "P1",
+      "method": "local_qwen",
+      "cases": 1,
+      "statuses": {
+        "operational_failure": 1
+      },
+      "operational_failures": 1,
+      "failure_types": {
+        "invalid_output": 1
+      },
+      "attribution": {
+        "cases": 1,
+        "groups": 1,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": 0.0,
+        "agent_accuracy": 0.0,
+        "step_accuracy": 0.0,
+        "coverage": 0.0,
+        "selective_error": null
+      },
+      "profile_eligible_attribution": {
+        "cases": 1,
+        "groups": 1,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": 0.0,
+        "agent_accuracy": 0.0,
+        "step_accuracy": 0.0,
+        "coverage": 0.0,
+        "selective_error": null
+      },
+      "hidden_origin_attribution": {
+        "cases": 1,
+        "groups": 1,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": 0.0,
+        "agent_accuracy": 0.0,
+        "step_accuracy": 0.0,
+        "coverage": 0.0,
+        "selective_error": null
+      },
+      "controls": {
+        "cases": 0,
+        "status_matches": 0,
+        "origin_claims": 0
+      },
+      "total_view_bytes": 927,
+      "total_visible_payload_bytes": 158,
+      "usage": {
+        "model_calls": {
+          "observed_sum": 1,
+          "cases_reporting": 1
+        },
+        "input_tokens": {
+          "observed_sum": 506,
+          "cases_reporting": 1
+        },
+        "output_tokens": {
+          "observed_sum": 297,
+          "cases_reporting": 1
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "left": [
+        "P0",
+        "constraints"
+      ],
+      "right": [
+        "P0",
+        "local_qwen"
+      ],
+      "all_cases": {
+        "cases": 1,
+        "groups": 1,
+        "delta": 1.0,
+        "cluster_bootstrap_95": null
+      },
+      "both_profiles_eligible": {
+        "cases": 1,
+        "groups": 1,
+        "delta": 1.0,
+        "cluster_bootstrap_95": null
+      }
+    },
+    {
+      "left": [
+        "P0",
+        "local_qwen"
+      ],
+      "right": [
+        "P1",
+        "local_qwen"
+      ],
+      "all_cases": {
+        "cases": 1,
+        "groups": 1,
+        "delta": 0.0,
+        "cluster_bootstrap_95": null
+      },
+      "both_profiles_eligible": {
+        "cases": 1,
+        "groups": 1,
+        "delta": 0.0,
+        "cluster_bootstrap_95": null
+      }
+    }
+  ],
+  "results": [
+    {
+      "case": "run-101",
+      "group": "delivery",
+      "profile": "P0",
+      "method": "constraints",
+      "class": "labelled_origin",
+      "status": "supported_attribution",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "d951dc6ca5efe9bd1a66514b5fe4840dce87eccb15477427fbd5a1c7a5ec89de",
+      "view_bytes": 2458,
+      "visible_payload_bytes": 326,
+      "visible_events": 6,
+      "answered": true,
+      "candidate": {
+        "event_id": "e3",
+        "agent": "retriever"
+      },
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_ms": 0.1
+      },
+      "origin_visible": true,
+      "agent_match": true,
+      "event_match": true,
+      "exact_match": true,
+      "mask_effect": "applied"
+    },
+    {
+      "case": "run-101",
+      "group": "delivery",
+      "profile": "P0",
+      "method": "local_qwen",
+      "class": "labelled_origin",
+      "status": "operational_failure",
+      "failure_type": "invalid_output",
+      "profile_eligible": true,
+      "view_hash": "d951dc6ca5efe9bd1a66514b5fe4840dce87eccb15477427fbd5a1c7a5ec89de",
+      "view_bytes": 2458,
+      "visible_payload_bytes": 326,
+      "visible_events": 6,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 830,
+        "output_tokens": 571,
+        "model": "qwen3:8b",
+        "prompt_sha256": "1cb53b3712c916a8b567efc4b6f2e461d6967c981ad84cb5c0421a76491dbb97",
+        "schema_sha256": "42beeeec589bc8b5cb903f95fe817b3f8163eea272ebb3875fabbb8e8c1f6524",
+        "context_tokens": 16384,
+        "max_output_tokens": 1536,
+        "max_prompt_bytes": 12000,
+        "timeout_seconds": 120,
+        "retries": 0,
+        "temperature": 0,
+        "seed": 0,
+        "truncated": false,
+        "input_bytes": 3882,
+        "model_metadata_sha256": "1b5318fa9e63549b75e1d8aa5b2695e965c0cd494cb59cfbcde3797daecbd6e1",
+        "served_model": "qwen3:8b",
+        "elapsed_ms": 25216.76
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied"
+    },
+    {
+      "case": "run-101",
+      "group": "delivery",
+      "profile": "P1",
+      "method": "constraints",
+      "class": "labelled_origin",
+      "status": "insufficient_evidence",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "bd078a699f3a4d01eb02f6347df39350a07b50e01169c6b36638e3577e6a7c42",
+      "view_bytes": 927,
+      "visible_payload_bytes": 158,
+      "visible_events": 2,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_ms": 0.03
+      },
+      "origin_visible": false,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied"
+    },
+    {
+      "case": "run-101",
+      "group": "delivery",
+      "profile": "P1",
+      "method": "local_qwen",
+      "class": "labelled_origin",
+      "status": "operational_failure",
+      "failure_type": "invalid_output",
+      "profile_eligible": true,
+      "view_hash": "bd078a699f3a4d01eb02f6347df39350a07b50e01169c6b36638e3577e6a7c42",
+      "view_bytes": 927,
+      "visible_payload_bytes": 158,
+      "visible_events": 2,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 506,
+        "output_tokens": 297,
+        "model": "qwen3:8b",
+        "prompt_sha256": "1cb53b3712c916a8b567efc4b6f2e461d6967c981ad84cb5c0421a76491dbb97",
+        "schema_sha256": "42beeeec589bc8b5cb903f95fe817b3f8163eea272ebb3875fabbb8e8c1f6524",
+        "context_tokens": 16384,
+        "max_output_tokens": 1536,
+        "max_prompt_bytes": 12000,
+        "timeout_seconds": 120,
+        "retries": 0,
+        "temperature": 0,
+        "seed": 0,
+        "truncated": false,
+        "input_bytes": 2473,
+        "model_metadata_sha256": "1b5318fa9e63549b75e1d8aa5b2695e965c0cd494cb59cfbcde3797daecbd6e1",
+        "served_model": "qwen3:8b",
+        "elapsed_ms": 13133.16
+      },
+      "origin_visible": false,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied"
+    }
+  ]
+}

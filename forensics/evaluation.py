@@ -12,7 +12,7 @@ from . import diagnosis, evidence
 
 SCHEMA_VERSION = 1
 PROFILES = {"P0", "P1", "P2", "P3", "P4", "P5"}
-METHODS = {"constraints", "last_action", "earliest_violation", "random"}
+METHODS = {"constraints", "last_action", "earliest_violation", "random", "single_call"}
 STATUSES = {"supported_attribution", "partial_attribution", "insufficient_evidence",
             "no_failure_supported", "operational_failure"}
 ATTRIBUTIONS = {"supported_attribution", "partial_attribution"}
@@ -53,8 +53,8 @@ def _conditions(manifest, field):
             options[name] = {"profile": value, "opaque_service": service}
         else:
             config = spec.get("options", {})
-            if not isinstance(config, dict):
-                raise ValueError("Method options must be an object")
+            if not isinstance(config, dict) or (value == "single_call" and not config.get("model")):
+                raise ValueError("Method options must be an object and single_call requires a local model identifier")
             if "method" in config or "view" in config:
                 raise ValueError("Method options cannot override the condition or evidence view")
             options[name] = {"method": value, **config}

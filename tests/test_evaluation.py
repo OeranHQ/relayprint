@@ -102,6 +102,45 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(len(seen), 1)
         self.assertEqual(report["conditions"][0]["operational_failures"], 0)
 
+    def test_who_when_single_call_uses_visible_history_and_independent_gold(self):
+        from forensics import model
+
+        trace = {"question": "Which delivery note was filed?", "history": [
+            {"role": "user", "name": "user", "content": "Check the delivery note."},
+            {"role": "assistant", "name": "planner", "content": "I selected note B."}],
+            "mistake_agent": "SEALED_ANNOTATOR_NOTE", "mistake_step": 1, "ground_truth": "SEALED_TASK_ANSWER"}
+        raw = json.dumps(trace).encode()
+        captured = []
+        mock_response = {"decision": "origin", "primary": "2.data.text", "also": [],
+                         "title": "The handoff names B", "detail": "The planner recorded the selected note.",
+                         "alternative": "", "request": ""}
+
+        def local_replies(port, path, payload, deadline):
+            if path == "/api/show":
+                return {"model_info": {"general.architecture": "fixture"}}
+            self.assertEqual((port, path), (11434, "/api/chat"))
+            captured.append(payload["messages"][-1]["content"])
+            return {"message": {"content": json.dumps(mock_response)}, "done": True, "model": "fixture:local",
+                    "prompt_eval_count": 100, "eval_count": 20}
+
+        with tempfile.TemporaryDirectory() as folder, patch.object(model, "_request", side_effect=local_replies):
+            (Path(folder) / "history.json").write_bytes(raw)
+            case = {"id": "history", "group": "task", "path": "history.json", "format": "who_when",
+                    "sha256": hashlib.sha256(raw).hexdigest(), "gold": {"agent": "planner", "event_id": "turn-1"}}
+            path = self.write_manifest(folder, [case])
+            manifest = json.loads(path.read_text())
+            manifest["methods"] = [{"name": "whole_trace", "method": "single_call", "options": {"model": "fixture:local"}}]
+            path.write_text(json.dumps(manifest))
+            report = evaluation.evaluate(path)
+        self.assertEqual(len(captured), 1)
+        self.assertNotIn("SEALED_", captured[0])
+        self.assertNotIn("mistake_step", captured[0])
+        row = report["results"][0]
+        self.assertEqual(row["candidate"], {"event_id": "turn-1", "agent": "planner"})
+        self.assertEqual(row["verified_citations"], [{"event_id": "turn-1", "field": "data.text"}])
+        self.assertTrue(row["exact_match"])
+        self.assertEqual(row["usage"]["input_tokens"], 100)
+
     def test_bootstrap_resamples_complete_original_groups(self):
         def pair(group, delta):
             return ({"group": group, "exact_match": delta == 1}, {"exact_match": delta == -1})

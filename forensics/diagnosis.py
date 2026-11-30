@@ -6,7 +6,7 @@ import random
 import time
 from collections import defaultdict
 
-METHODS = ("constraints", "earliest_violation", "last_action", "random")
+METHODS = ("constraints", "earliest_violation", "last_action", "random", "single_call")
 STATUSES = {"supported_attribution", "partial_attribution", "insufficient_evidence", "no_failure_supported"}
 ROLES = {"origin", "boundary", "propagation", "consequence", "safeguard", "observation", "counterevidence"}
 OPERATIONS = {"lookup_request", "lookup_result", "message", "write"}
@@ -409,6 +409,9 @@ def investigate(view, method="constraints", **options):
     usage = {"model_calls": 0, "input_tokens": 0, "output_tokens": 0}
     if method == "constraints":
         result = _constraints(view)
+    elif method == "single_call":
+        from .model import run_single_call
+        result, usage = run_single_call(view, **options)
     else:
         result = _baseline(view, method, options.get("seed", 0))
     validate_findings(view, result)

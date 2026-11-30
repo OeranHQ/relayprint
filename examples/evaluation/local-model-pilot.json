@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "experiment_id": "local-qwen-support-pilot-v1",
+  "dataset_revision": "synthetic-support-v1",
+  "purpose": "Local model protocol and outcome smoke test on a development case",
+  "profiles": [
+    "P0",
+    "P1"
+  ],
+  "methods": [
+    "constraints",
+    {
+      "name": "local_qwen",
+      "method": "single_call",
+      "options": {
+        "model": "qwen3:8b",
+        "port": 11543,
+        "timeout": 120
+      }
+    }
+  ],
+  "bootstrap": {
+    "seed": 2401,
+    "samples": 2000
+  },
+  "comparisons": [
+    {
+      "left": [
+        "P0",
+        "constraints"
+      ],
+      "right": [
+        "P0",
+        "local_qwen"
+      ]
+    },
+    {
+      "left": [
+        "P0",
+        "local_qwen"
+      ],
+      "right": [
+        "P1",
+        "local_qwen"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "run-101",
+      "group": "delivery",
+      "path": "../order-mismatch.json",
+      "sha256": "82fbdfd694eeda226e7734049918f0040ee8d384879f2ec2292f5bb46377fa09",
+      "gold": {
+        "agent": "retriever",
+        "event_id": "e3"
+      }
+    }
+  ],
+  "record_timing": true
+}

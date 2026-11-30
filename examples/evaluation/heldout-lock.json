@@ -1,0 +1,134 @@
+{
+  "experiment_id": "citation-holdout-v1",
+  "dataset_revision": "1bcbbd96ba563400cededae6189833b8ea59dcae",
+  "manifest_sha256": "e0b8f1b13e0034e0a1ad4983ea7576a50613fcda6316f9061a7e1dc40abd58d1",
+  "selection_counts": {
+    "eligible_Algorithm-Generated_within": 54,
+    "eligible_Hand-Crafted_over": 39,
+    "eligible_Algorithm-Generated_over": 49,
+    "previously_exposed_group": 36,
+    "eligible_Hand-Crafted_within": 3,
+    "unresolvable_joint_label": 3
+  },
+  "primary_profile": "P3",
+  "secondary_profile": "P0",
+  "methods": [
+    "constraints",
+    {
+      "name": "local_qwen",
+      "method": "single_call",
+      "options": {
+        "model": "qwen3:8b",
+        "port": 11543,
+        "timeout": 120
+      }
+    }
+  ],
+  "implementation_sha256": {
+    "forensics/model.py": "88cb83a88e6fbbc73b67a6650a3df5378a0a99d8c005febe26af0b0d7f3372a1",
+    "forensics/diagnosis.py": "9c98285163499c2a1de04023edccd35306dd7f3c03b473cf211fb3da1635abeb",
+    "forensics/evidence.py": "534776c24d22f1bf85451d19f4852ac82678e95173ecf7a79ef74f3c16c44f0f",
+    "forensics/evaluation.py": "df6741f1c7c17ca3c7ce66034b201559ed052b934581252c7a3d3d06ba16de37",
+    "examples/evaluation/prepare_heldout.py": "784cb4d67ac9f1ba3fc01cddc4d4417fce105e8e3606d57caafcd842e37156cb"
+  },
+  "cases": [
+    {
+      "id": "Algorithm-Generated-81",
+      "source": "Who&When/Algorithm-Generated/81.json",
+      "sha256": "4c48ea31f10aa0c774c4a18dfb251d9af5f358ecbfbc5ae7a8c497ea9d2e500c",
+      "group": "8d5b2ece94b6e8fe2d540121e3fc5a5a48db7040dce0ea0f4eccb69dd755c5ef",
+      "p3_within_budget": true
+    },
+    {
+      "id": "Algorithm-Generated-54",
+      "source": "Who&When/Algorithm-Generated/54.json",
+      "sha256": "a75019f0f93a0b978c00a415dcd23f3bfe566e3b05fd4e143f5aa0b1efc80900",
+      "group": "c1f8556efe725b8199b3ed596ea31a267efcf31bbf428194d023b0939b8aca88",
+      "p3_within_budget": true
+    },
+    {
+      "id": "Hand-Crafted-55",
+      "source": "Who&When/Hand-Crafted/55.json",
+      "sha256": "53ae007241a3b14249d5cfff27544bc65f5e6ffcef376e06e84f7680532265d1",
+      "group": "7b395f86268d242c102ba647ff7ff9c3b41ab9a5472bed19007c0382b345f90a",
+      "p3_within_budget": false
+    },
+    {
+      "id": "Algorithm-Generated-111",
+      "source": "Who&When/Algorithm-Generated/111.json",
+      "sha256": "facf13a0720f86bd6bfc0007a9212b1421532713443a359ca7f11f7109c4ff81",
+      "group": "4eff05ce391ccc53aa9119c89ba15b098da64a0a153006d3898a040c844e4f44",
+      "p3_within_budget": false
+    },
+    {
+      "id": "Hand-Crafted-44",
+      "source": "Who&When/Hand-Crafted/44.json",
+      "sha256": "994bd5895498d4b7828eb3fa1e72f767ae9f883a7013748b324865fe976805f1",
+      "group": "d771fd3b64743f08c75faeb857f251da68d548cb8e8a2c3448bf3f4f8f285683",
+      "p3_within_budget": false
+    },
+    {
+      "id": "Algorithm-Generated-83",
+      "source": "Who&When/Algorithm-Generated/83.json",
+      "sha256": "ace8b5e91381796754b23f26c73153d68fed5f3f6634bb853ba2b3da53fb7afc",
+      "group": "4a30d87986298a134adbaea203010da06c5f7cacff79ab45b1379b5b63527536",
+      "p3_within_budget": false
+    },
+    {
+      "id": "Algorithm-Generated-22",
+      "source": "Who&When/Algorithm-Generated/22.json",
+      "sha256": "006ce93bfc74314ca01d9c6fdfcd6f76deff0ed2db63610f47b89cab6e4dd73e",
+      "group": "57135688e70bfe4b0594eeca7f5d3630592e67c409e86f9dfcbf32dd6f5df358",
+      "p3_within_budget": true
+    },
+    {
+      "id": "Algorithm-Generated-87",
+      "source": "Who&When/Algorithm-Generated/87.json",
+      "sha256": "4717b7e7f17865421011052e946e32485a2f6c25010abc16ae3c8bdfe0e99ec8",
+      "group": "a67012ed1104aaa3e00c786095a97ae75321bec42e91f7ec8e107e3b6a17e83c",
+      "p3_within_budget": true
+    },
+    {
+      "id": "Hand-Crafted-34",
+      "source": "Who&When/Hand-Crafted/34.json",
+      "sha256": "34a2c21deefb96fa19f8ef53993796c97a016bb2b1e79e3a948bb9069875a408",
+      "group": "081cd33e8f0efb016d75c5412a043dd717dfdaf1de3485e09daeff61fea7c0c8",
+      "p3_within_budget": true
+    },
+    {
+      "id": "Algorithm-Generated-73",
+      "source": "Who&When/Algorithm-Generated/73.json",
+      "sha256": "8528dcb02812759a6bd79676beda81e487bcdc89113d29e76f275eda2aa136a5",
+      "group": "5f530af806462d228ede3d09fc87866693b6223653cbb6505ae4330b868f26ee",
+      "p3_within_budget": true
+    },
+    {
+      "id": "Hand-Crafted-32",
+      "source": "Who&When/Hand-Crafted/32.json",
+      "sha256": "a9153a356ef18a6bec30c25d233bd25c57c32c4f4cb3602b7dc6399ee8afc88c",
+      "group": "d3019cc64a3dfd8d0bc1f1bd68f581e24444ed321e4e428fa0e28cf67d885c45",
+      "p3_within_budget": true
+    },
+    {
+      "id": "Algorithm-Generated-76",
+      "source": "Who&When/Algorithm-Generated/76.json",
+      "sha256": "46ec5a45051ed0fb931dad67347c08d0806e5dafd3b676502216a2768dcac785",
+      "group": "e8111c7fa665447493c7aa13b44e349080a7d931b18db35187e7de97944f546d",
+      "p3_within_budget": true
+    },
+    {
+      "id": "Algorithm-Generated-69",
+      "source": "Who&When/Algorithm-Generated/69.json",
+      "sha256": "0cce09155dcec17e15517e72231424f60ad44f2f59c5ba8e63a62f87d795fb8b",
+      "group": "581a4e9a2a0a43681ebde1791cc60029307881d1cb25af690ea5907c5bdf0136",
+      "p3_within_budget": true
+    },
+    {
+      "id": "Algorithm-Generated-48",
+      "source": "Who&When/Algorithm-Generated/48.json",
+      "sha256": "41d6d80e239bd8609c46a13a52c19e94a419379b39520695d45643f59d70b98e",
+      "group": "db48845aa280c1bc1467b368a9ca1e2db7fe245faf4a8e52ec37c92e04a49d17",
+      "p3_within_budget": true
+    }
+  ]
+}
