@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Agent Forensics · Case workspace</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><img src="/mark.svg" alt="" width="35" height="35"><span>Agent Forensics</span></div>
+    <span class="product-context">Case workspace</span>
+    <span class="local"><i></i> Local session</span>
+  </header>
+  <div class="shell">
+    <aside class="library">
+      <div class="library-top"><h2>Case library</h2><span id="case-count" class="count">0</span></div>
+      <button class="primary import" id="open-import"><span aria-hidden="true">＋</span> Import trace</button>
+      <nav id="cases" aria-label="Cases"></nav>
+      <div class="library-foot"><span class="storage-icon" aria-hidden="true">▤</span><div><b>Local storage</b><small>SQLite case library</small></div></div>
+    </aside>
+    <main id="main">
+      <p class="loading" id="loading" role="status">Opening the case library…</p>
+      <div id="case-pane" hidden>
+        <div class="case-kicker"><span class="case-file-icon" aria-hidden="true">▤</span><span id="run-id"></span><span id="case-source"></span></div>
+        <div class="case-heading"><h1 id="title"></h1><button id="export" class="secondary"><span class="down-arrow" aria-hidden="true">↓</span> Export report</button></div>
+        <p id="objective" class="objective"></p>
+        <nav id="tabs" class="tabs" aria-label="Investigation sections">
+          <button data-tab="overview" aria-current="page">Overview</button>
+          <button data-tab="timeline">Evidence timeline</button>
+          <button data-tab="review">Human review</button>
+        </nav>
+        <section class="view-settings" aria-label="View settings">
+          <label>Evidence profile<select id="profile">
+            <option value="P0">P0 · Maximum available</option><option value="P1">P1 · Boundary only</option>
+            <option value="P2">P2 · Operational metadata</option><option value="P3">P3 · Messages</option>
+            <option value="P4">P4 · Messages and tools</option><option value="P5">P5 · Minimized content</option>
+          </select></label>
+          <label>Service visibility<select id="opaque"><option value="">All services visible</option></select></label>
+        </section>
+        <div id="panel"></div>
+      </div>
+    </main>
+  </div>
+  <dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="close" id="dialog-close" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body></html>
