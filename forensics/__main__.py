@@ -54,6 +54,9 @@ def parser():
     locate.add_argument("--format", default="auto")
     locate.add_argument("--profile", choices=[f"P{i}" for i in range(6)], default="P0")
     locate.add_argument("--opaque-service")
+    evaluation = cmd.add_parser("evaluate", help="Run the paired development experiment")
+    evaluation.add_argument("manifest", nargs="?", type=Path, default=ROOT / "examples/evaluation/manifest.json")
+    evaluation.add_argument("-o", "--output", type=Path)
     return app
 
 
@@ -90,6 +93,10 @@ def main(argv=None):
             event = next(e for e in original["events"] if e["id"] == mapping[args.event_id])
             print(json.dumps({"source_sha256": original["source_hash"], "id": event["id"],
                               "source_ref": event["source_ref"], "source_index": event["source_index"]}, indent=2))
+        elif args.command == "evaluate":
+            from .evaluation import evaluate
+            result = evaluate(args.manifest)
+            write_result(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n", args.output)
     except KeyboardInterrupt:
         return 0
     except (ValueError, OSError, RuntimeError, IntegrityError, RecursionError) as exc:

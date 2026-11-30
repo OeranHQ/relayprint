@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "experiment_id": "synthetic-support-v1",
+  "dataset_revision": "synthetic-support-v1",
+  "purpose": "development smoke suite",
+  "profiles": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    {
+      "name": "opaque_lookup",
+      "profile": "P0",
+      "opaque_service": "order_lookup"
+    }
+  ],
+  "methods": [
+    "last_action",
+    "earliest_violation",
+    "constraints"
+  ],
+  "bootstrap": {
+    "seed": 2401,
+    "samples": 2000
+  },
+  "comparisons": [
+    {
+      "left": [
+        "P0",
+        "constraints"
+      ],
+      "right": [
+        "P3",
+        "constraints"
+      ]
+    },
+    {
+      "left": [
+        "P0",
+        "constraints"
+      ],
+      "right": [
+        "opaque_lookup",
+        "constraints"
+      ]
+    },
+    {
+      "left": [
+        "P0",
+        "constraints"
+      ],
+      "right": [
+        "P0",
+        "last_action"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "run-101",
+      "group": "delivery",
+      "path": "../order-mismatch.json",
+      "sha256": "82fbdfd694eeda226e7734049918f0040ee8d384879f2ec2292f5bb46377fa09",
+      "gold": {
+        "agent": "retriever",
+        "event_id": "e3"
+      }
+    },
+    {
+      "id": "run-102",
+      "group": "delivery",
+      "path": "../request-selection.json",
+      "sha256": "be028df85d174df1ac701af7a74da4abe1e81409c5c1b0b80f7091707c4d0b0d",
+      "gold": {
+        "agent": "retriever",
+        "event_id": "e2"
+      }
+    },
+    {
+      "id": "run-214",
+      "group": "dispatch",
+      "path": "../planner-selection.json",
+      "sha256": "4fee7413c7f8eef0ca83cc2b49a6284d2ba9f2b44f97ad61075962af87a2249c",
+      "gold": {
+        "agent": "planner",
+        "event_id": "e4"
+      }
+    },
+    {
+      "id": "run-315",
+      "group": "pickup",
+      "path": "../write-selection.json",
+      "sha256": "5670b435e15dfb28ee27d4cb5d9c3173a25416980720c084575594016423e86a",
+      "gold": {
+        "agent": "executor",
+        "event_id": "e5"
+      }
+    },
+    {
+      "id": "run-103",
+      "group": "delivery",
+      "path": "../repaired-lookup.json",
+      "sha256": "1179da3da8104e46cc01246c96a93d96f222f6306d83dc03740de2587aefa484",
+      "gold": {
+        "expected_status": "no_failure_supported"
+      }
+    },
+    {
+      "id": "run-428",
+      "group": "receipt",
+      "path": "../clean-run.json",
+      "sha256": "a5a7079ed5abdafaf5170658d763180fb2c4b17bdf3b4be4698f772ded2fdd68",
+      "gold": {
+        "expected_status": "no_failure_supported"
+      }
+    },
+    {
+      "id": "run-536",
+      "group": "warehouse",
+      "path": "../incomplete-handoff.json",
+      "sha256": "03f6d54ac3bc24da60da34166d0dd7499559351d6eb21139a241a42c211634a8",
+      "gold": {
+        "expected_status": "insufficient_evidence"
+      }
+    }
+  ]
+}
