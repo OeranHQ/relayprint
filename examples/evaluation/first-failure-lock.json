@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "dataset_revision": "1bcbbd96ba563400cededae6189833b8ea59dcae",
+  "experiment_id": "first-failure-holdout-v1",
+  "selection_counts": {
+    "exposed_group": 57,
+    "short_over": 44,
+    "short_within": 45,
+    "long": 30,
+    "medium": 5,
+    "unresolved_gold_pair": 3
+  },
+  "profiles": [
+    "P0"
+  ],
+  "methods": [
+    "constraints",
+    {
+      "name": "current",
+      "method": "single_call",
+      "options": {
+        "model": "qwen3:8b",
+        "port": 11543,
+        "timeout": 120
+      }
+    },
+    {
+      "name": "revised",
+      "method": "first_failure",
+      "options": {
+        "model": "qwen3:8b",
+        "port": 11543,
+        "timeout": 120
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "left": [
+        "P0",
+        "revised"
+      ],
+      "right": [
+        "P0",
+        "current"
+      ]
+    },
+    {
+      "left": [
+        "P0",
+        "revised"
+      ],
+      "right": [
+        "P0",
+        "constraints"
+      ]
+    }
+  ],
+  "record_timing": true,
+  "bootstrap": {
+    "seed": 2401,
+    "samples": 2000
+  },
+  "manifest_sha256": "8223f1b8da3a78a92c8eb28ef36a353a028c275d7931ea03004ee00e8ac7da8d",
+  "prior_lock_sha256": "7c4104f94d61ee3cab243009cb844a595354d5cff5c1d4aeede71b5fabae71cb",
+  "cases": [
+    {
+      "id": "Algorithm-Generated-63",
+      "group": "429441ea151f258d8f71dc700f051ee9e24cb21319b44775f2108f8e2ab9ad03",
+      "path": "Algorithm-Generated-63.json",
+      "source": "Who&When/Algorithm-Generated/63.json",
+      "sha256": "93b9cc4352db7fc7b3c805878082c73fab216b63b2f3ec391fe4392af1535e43",
+      "format": "who_when",
+      "turns": 10,
+      "stratum": "short_within",
+      "baseline_within_budget": true
+    },
+    {
+      "id": "Hand-Crafted-10",
+      "group": "e75e1397dd4b1fcc4856b73f425e3b7832b024bb5d459a0e42ca0fc55742c7e0",
+      "path": "Hand-Crafted-10.json",
+      "source": "Who&When/Hand-Crafted/10.json",
+      "sha256": "825097c60bd79d3f03c1b199e673fb955cf1c0a21d09243b44932226635f48ce",
+      "format": "who_when",
+      "turns": 44,
+      "stratum": "long",
+      "baseline_within_budget": false
+    },
+    {
+      "id": "Algorithm-Generated-2",
+      "group": "5ff383db73b59b5b9474b15c95cf110e5a7f161ad92abbc10c22e59b273759dc",
+      "path": "Algorithm-Generated-2.json",
+      "source": "Who&When/Algorithm-Generated/2.json",
+      "sha256": "42a02f83aeca6467e0217125f61942f2b9be05a49aaadde2af6b31966d8a6b91",
+      "format": "who_when",
+      "turns": 7,
+      "stratum": "short_within",
+      "baseline_within_budget": true
+    },
+    {
+      "id": "Algorithm-Generated-37",
+      "group": "7ed0d16fe39e86071c0c7f4196506e1535ba8506487968e1a22aa64f31fb7671",
+      "path": "Algorithm-Generated-37.json",
+      "source": "Who&When/Algorithm-Generated/37.json",
+      "sha256": "fdaab874179cddfba3679a5c5764fb11068a01abecbaa68d2ab97b2db839d8b8",
+      "format": "who_when",
+      "turns": 6,
+      "stratum": "short_within",
+      "baseline_within_budget": true
+    },
+    {
+      "id": "Hand-Crafted-40",
+      "group": "47191f9cccece7123b3b5d3a791904e98b41527163a1c0772b1bcbd5717be8a5",
+      "path": "Hand-Crafted-40.json",
+      "source": "Who&When/Hand-Crafted/40.json",
+      "sha256": "b79692d54dc692611d74981d1f54983c983869394d2bb64a0abdc0ff0a184037",
+      "format": "who_when",
+      "turns": 17,
+      "stratum": "medium",
+      "baseline_within_budget": false
+    },
+    {
+      "id": "Algorithm-Generated-24",
+      "group": "9d73d44c07a98175cb2cbe651a992b5324dd6d96e567a9178657e92ccd2efa67",
+      "path": "Algorithm-Generated-24.json",
+      "source": "Who&When/Algorithm-Generated/24.json",
+      "sha256": "7bcd94281e7816bf7ba087aaa16cd6595b9d7a965c7f815e0e0c22f1f5884518",
+      "format": "who_when",
+      "turns": 10,
+      "stratum": "short_within",
+      "baseline_within_budget": true
+    },
+    {
+      "id": "Algorithm-Generated-56",
+      "group": "7560969f4d8e0b2a6b9cc38d397a4a057b1f64d37a9cd9012b173ec0850744fe",
+      "path": "Algorithm-Generated-56.json",
+      "source": "Who&When/Algorithm-Generated/56.json",
+      "sha256": "865e4dbd5f34abb52531832b9d75a7c078dffb21839225936466b4e9c922a796",
+      "format": "who_when",
+      "turns": 10,
+      "stratum": "short_within",
+      "baseline_within_budget": true
+    },
+    {
+      "id": "Hand-Crafted-3",
+      "group": "58c29666ef3934b51e2dbf3ad1822fa7c8fbfbc62f0e3ac958ae5106767b888c",
+      "path": "Hand-Crafted-3.json",
+      "source": "Who&When/Hand-Crafted/3.json",
+      "sha256": "570037205ae58858f8a547743cb0241351ea6cfb1e0f0fb64a09bb4ff04478be",
+      "format": "who_when",
+      "turns": 93,
+      "stratum": "long",
+      "baseline_within_budget": false
+    },
+    {
+      "id": "Algorithm-Generated-92",
+      "group": "8a7f3218dc013b02d655fbba1f2325cc0b8994538db7e41e8fce727e26216796",
+      "path": "Algorithm-Generated-92.json",
+      "source": "Who&When/Algorithm-Generated/92.json",
+      "sha256": "7a8b37e735e9ab7a83595a31c026b585cd1ef4f0d59141b78ac46a9f1e50b116",
+      "format": "who_when",
+      "turns": 10,
+      "stratum": "short_within",
+      "baseline_within_budget": true
+    },
+    {
+      "id": "Hand-Crafted-5",
+      "group": "0a0ee1c06a391972b021ee0f647c841dd84659d0b72a321519fda279e41a79ad",
+      "path": "Hand-Crafted-5.json",
+      "source": "Who&When/Hand-Crafted/5.json",
+      "sha256": "afbf3e01b97d3e896ba77eef7de2b6304aabb257e516eb97880e15d4686ae809",
+      "format": "who_when",
+      "turns": 20,
+      "stratum": "long",
+      "baseline_within_budget": false
+    },
+    {
+      "id": "Hand-Crafted-57",
+      "group": "639ed795adadfedd40557d9366b9d28a5216663ab4ae2716bcaaa37dbe5e6161",
+      "path": "Hand-Crafted-57.json",
+      "source": "Who&When/Hand-Crafted/57.json",
+      "sha256": "e192ded3dc999a79dbd2378728216abd928068697c1aa953cc1cfcc8af428f50",
+      "format": "who_when",
+      "turns": 17,
+      "stratum": "medium",
+      "baseline_within_budget": false
+    },
+    {
+      "id": "Hand-Crafted-31",
+      "group": "2129f9ce6e44226c7421fc62c824c71c93b621b08d14e30b727c8b7df01ee5a8",
+      "path": "Hand-Crafted-31.json",
+      "source": "Who&When/Hand-Crafted/31.json",
+      "sha256": "0141a9984487dd1e4f06d5a55161011355b3582e3a7c82c4d7e224be9ca06894",
+      "format": "who_when",
+      "turns": 32,
+      "stratum": "long",
+      "baseline_within_budget": false
+    },
+    {
+      "id": "Hand-Crafted-11",
+      "group": "f48b550972b67cc9ebc133d3e7f2f4558f9598edcc056afba6a6d5fa36803a29",
+      "path": "Hand-Crafted-11.json",
+      "source": "Who&When/Hand-Crafted/11.json",
+      "sha256": "06e7bd2e4d01fd13e0104dc29a6868b8c9416bd24ccf185f8bc88d5895c2afe3",
+      "format": "who_when",
+      "turns": 130,
+      "stratum": "long",
+      "baseline_within_budget": false
+    },
+    {
+      "id": "Algorithm-Generated-97",
+      "group": "cafe3795c4e84d203cdec3e403dac2ac4bb270448c6038b1c242d7abae0fe8c6",
+      "path": "Algorithm-Generated-97.json",
+      "source": "Who&When/Algorithm-Generated/97.json",
+      "sha256": "0347ab1de147a4c6efba395dcc00b0de6ec52306a7628827a37e87a44f754d5e",
+      "format": "who_when",
+      "turns": 10,
+      "stratum": "short_within",
+      "baseline_within_budget": true
+    },
+    {
+      "id": "Algorithm-Generated-42",
+      "group": "fccb5a6039b36196894e255b741f19174a7eba45bf06f655a32f83c86accfa39",
+      "path": "Algorithm-Generated-42.json",
+      "source": "Who&When/Algorithm-Generated/42.json",
+      "sha256": "ee569e85d2bc780c1f87e47890ff00f09e8c93bb378d87eabfadfb7cfe940921",
+      "format": "who_when",
+      "turns": 6,
+      "stratum": "short_within",
+      "baseline_within_budget": true
+    },
+    {
+      "id": "Hand-Crafted-19",
+      "group": "3a7cb11dd6ceb70b901d16b63e32d63a421253ce99488498fac50ab25d1675e9",
+      "path": "Hand-Crafted-19.json",
+      "source": "Who&When/Hand-Crafted/19.json",
+      "sha256": "2a785cd7663421773713f8604eb624addc39a8df373978c5eec129c54aae7931",
+      "format": "who_when",
+      "turns": 69,
+      "stratum": "long",
+      "baseline_within_budget": false
+    },
+    {
+      "id": "Hand-Crafted-37",
+      "group": "3ce367fb738e51093fa33bf2e18d870effa9a69936fee08c6337c81e3bd26ab5",
+      "path": "Hand-Crafted-37.json",
+      "source": "Who&When/Hand-Crafted/37.json",
+      "sha256": "5f0c3f6a2bedb77a9ebc19094840fa642f3d09ba4ef9c89d686b6ccbb3de10a3",
+      "format": "who_when",
+      "turns": 59,
+      "stratum": "long",
+      "baseline_within_budget": false
+    },
+    {
+      "id": "Hand-Crafted-4",
+      "group": "5b53af4aa53eb9aaeb1a0d3678f0e8cd1cb9fe88c75a85d502bdd5d2f9bf06ac",
+      "path": "Hand-Crafted-4.json",
+      "source": "Who&When/Hand-Crafted/4.json",
+      "sha256": "034fbe1e3c3834734698ea0adcab148dacaadb0582e2cda47acb33ad119d6e61",
+      "format": "who_when",
+      "turns": 17,
+      "stratum": "medium",
+      "baseline_within_budget": false
+    },
+    {
+      "id": "Hand-Crafted-2",
+      "group": "c11b4a0071e3d4e9489d78d8febac0e0be92b9d2847a1df7c698f0ce578562fc",
+      "path": "Hand-Crafted-2.json",
+      "source": "Who&When/Hand-Crafted/2.json",
+      "sha256": "d883c9f5e437b2881e8658c4411a2cec220a456c09c74b8b3630ec4172b7f043",
+      "format": "who_when",
+      "turns": 86,
+      "stratum": "long",
+      "baseline_within_budget": false
+    },
+    {
+      "id": "Hand-Crafted-43",
+      "group": "0cda4c53e31ec86fb94f6a067b7824ea405fa9e7f633cd676c893cb37f3c1844",
+      "path": "Hand-Crafted-43.json",
+      "source": "Who&When/Hand-Crafted/43.json",
+      "sha256": "d887b9ef622a3e4e23aa0647cdd837808b91d367ee505f9e25240c82af922f0e",
+      "format": "who_when",
+      "turns": 16,
+      "stratum": "medium",
+      "baseline_within_budget": false
+    }
+  ],
+  "implementation_sha256": {
+    "prepare_first_failure.py": "2031d2558ced85cf475bcd5f202c293f03c6f719d1ffb91e933b8f5686ca7331",
+    "first_failure.py": "7608b9de972e94148f874c06e94a15fd480db24c96f3eafb5663f81e0c18eff5",
+    "model.py": "88cb83a88e6fbbc73b67a6650a3df5378a0a99d8c005febe26af0b0d7f3372a1",
+    "diagnosis.py": "c2491a59e8e699994b92534186c6d4668d60836c1980a4721cb25fa22100e253",
+    "evidence.py": "534776c24d22f1bf85451d19f4852ac82678e95173ecf7a79ef74f3c16c44f0f",
+    "evaluation.py": "104dfe75e001d513abc3b6814bb72e20a59674fa96a42ce4be21fd5864526f6d"
+  }
+}

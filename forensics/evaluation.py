@@ -12,7 +12,7 @@ from . import diagnosis, evidence
 
 SCHEMA_VERSION = 1
 PROFILES = {"P0", "P1", "P2", "P3", "P4", "P5"}
-METHODS = {"constraints", "last_action", "earliest_violation", "random", "single_call"}
+METHODS = {"constraints", "last_action", "earliest_violation", "random", "single_call", "first_failure"}
 STATUSES = {"supported_attribution", "partial_attribution", "insufficient_evidence",
             "no_failure_supported", "operational_failure"}
 ATTRIBUTIONS = {"supported_attribution", "partial_attribution"}
@@ -53,7 +53,7 @@ def _conditions(manifest, field):
             options[name] = {"profile": value, "opaque_service": service}
         else:
             config = spec.get("options", {})
-            if not isinstance(config, dict) or (value == "single_call" and not config.get("model")):
+            if not isinstance(config, dict) or (value in ("single_call", "first_failure") and not config.get("model")):
                 raise ValueError("Method options must be an object and single_call requires a local model identifier")
             if "method" in config or "view" in config:
                 raise ValueError("Method options cannot override the condition or evidence view")
@@ -296,6 +296,8 @@ def evaluate(manifest_path):
     model_file = Path(__file__).with_name("model.py")
     if model_file.exists():
         versioned_modules.append(model_file)
+    if any(v["method"] == "first_failure" for v in methods.values()):
+        versioned_modules.append(Path(__file__).with_name("first_failure.py"))
     return {
         "schema_version": SCHEMA_VERSION, "experiment_id": manifest["experiment_id"],
         "dataset_revision": manifest["dataset_revision"], "manifest_sha256": digest,

@@ -1,0 +1,268 @@
+{
+  "experiment_id": "first-failure-holdout-v1",
+  "manifest_sha256": "8223f1b8da3a78a92c8eb28ef36a353a028c275d7931ea03004ee00e8ac7da8d",
+  "summary": [
+    {
+      "stratum": "all",
+      "method": "constraints",
+      "tasks": 20,
+      "agent_matches": 0,
+      "step_matches": 0,
+      "joint_exact": 0,
+      "origins_named": 0,
+      "median_absolute_step_error_when_named": null,
+      "earlier_exact_later_when_named": [
+        0,
+        0,
+        0
+      ],
+      "failures": {},
+      "model_calls": 0,
+      "statuses": {
+        "insufficient_evidence": 20
+      }
+    },
+    {
+      "stratum": "all",
+      "method": "current",
+      "tasks": 20,
+      "agent_matches": 1,
+      "step_matches": 0,
+      "joint_exact": 0,
+      "origins_named": 1,
+      "median_absolute_step_error_when_named": 5,
+      "earlier_exact_later_when_named": [
+        1,
+        0,
+        0
+      ],
+      "failures": {
+        "input_limit": 12
+      },
+      "model_calls": 8,
+      "statuses": {
+        "supported_attribution": 1,
+        "operational_failure": 12,
+        "insufficient_evidence": 3,
+        "no_failure_supported": 2,
+        "partial_attribution": 2
+      }
+    },
+    {
+      "stratum": "all",
+      "method": "revised",
+      "tasks": 20,
+      "agent_matches": 5,
+      "step_matches": 4,
+      "joint_exact": 4,
+      "origins_named": 13,
+      "median_absolute_step_error_when_named": 4,
+      "earlier_exact_later_when_named": [
+        6,
+        4,
+        3
+      ],
+      "failures": {
+        "input_limit": 2
+      },
+      "model_calls": 71,
+      "statuses": {
+        "supported_attribution": 13,
+        "insufficient_evidence": 5,
+        "operational_failure": 2
+      }
+    },
+    {
+      "stratum": "long",
+      "method": "constraints",
+      "tasks": 8,
+      "agent_matches": 0,
+      "step_matches": 0,
+      "joint_exact": 0,
+      "origins_named": 0,
+      "median_absolute_step_error_when_named": null,
+      "earlier_exact_later_when_named": [
+        0,
+        0,
+        0
+      ],
+      "failures": {},
+      "model_calls": 0,
+      "statuses": {
+        "insufficient_evidence": 8
+      }
+    },
+    {
+      "stratum": "long",
+      "method": "current",
+      "tasks": 8,
+      "agent_matches": 0,
+      "step_matches": 0,
+      "joint_exact": 0,
+      "origins_named": 0,
+      "median_absolute_step_error_when_named": null,
+      "earlier_exact_later_when_named": [
+        0,
+        0,
+        0
+      ],
+      "failures": {
+        "input_limit": 8
+      },
+      "model_calls": 0,
+      "statuses": {
+        "operational_failure": 8
+      }
+    },
+    {
+      "stratum": "long",
+      "method": "revised",
+      "tasks": 8,
+      "agent_matches": 0,
+      "step_matches": 0,
+      "joint_exact": 0,
+      "origins_named": 6,
+      "median_absolute_step_error_when_named": 7.0,
+      "earlier_exact_later_when_named": [
+        4,
+        0,
+        2
+      ],
+      "failures": {
+        "input_limit": 2
+      },
+      "model_calls": 48,
+      "statuses": {
+        "supported_attribution": 6,
+        "operational_failure": 2
+      }
+    },
+    {
+      "stratum": "medium",
+      "method": "constraints",
+      "tasks": 4,
+      "agent_matches": 0,
+      "step_matches": 0,
+      "joint_exact": 0,
+      "origins_named": 0,
+      "median_absolute_step_error_when_named": null,
+      "earlier_exact_later_when_named": [
+        0,
+        0,
+        0
+      ],
+      "failures": {},
+      "model_calls": 0,
+      "statuses": {
+        "insufficient_evidence": 4
+      }
+    },
+    {
+      "stratum": "medium",
+      "method": "current",
+      "tasks": 4,
+      "agent_matches": 0,
+      "step_matches": 0,
+      "joint_exact": 0,
+      "origins_named": 0,
+      "median_absolute_step_error_when_named": null,
+      "earlier_exact_later_when_named": [
+        0,
+        0,
+        0
+      ],
+      "failures": {
+        "input_limit": 4
+      },
+      "model_calls": 0,
+      "statuses": {
+        "operational_failure": 4
+      }
+    },
+    {
+      "stratum": "medium",
+      "method": "revised",
+      "tasks": 4,
+      "agent_matches": 1,
+      "step_matches": 0,
+      "joint_exact": 0,
+      "origins_named": 2,
+      "median_absolute_step_error_when_named": 4.0,
+      "earlier_exact_later_when_named": [
+        1,
+        0,
+        1
+      ],
+      "failures": {},
+      "model_calls": 14,
+      "statuses": {
+        "insufficient_evidence": 2,
+        "supported_attribution": 2
+      }
+    },
+    {
+      "stratum": "short_within",
+      "method": "constraints",
+      "tasks": 8,
+      "agent_matches": 0,
+      "step_matches": 0,
+      "joint_exact": 0,
+      "origins_named": 0,
+      "median_absolute_step_error_when_named": null,
+      "earlier_exact_later_when_named": [
+        0,
+        0,
+        0
+      ],
+      "failures": {},
+      "model_calls": 0,
+      "statuses": {
+        "insufficient_evidence": 8
+      }
+    },
+    {
+      "stratum": "short_within",
+      "method": "current",
+      "tasks": 8,
+      "agent_matches": 1,
+      "step_matches": 0,
+      "joint_exact": 0,
+      "origins_named": 1,
+      "median_absolute_step_error_when_named": 5,
+      "earlier_exact_later_when_named": [
+        1,
+        0,
+        0
+      ],
+      "failures": {},
+      "model_calls": 8,
+      "statuses": {
+        "supported_attribution": 1,
+        "insufficient_evidence": 3,
+        "no_failure_supported": 2,
+        "partial_attribution": 2
+      }
+    },
+    {
+      "stratum": "short_within",
+      "method": "revised",
+      "tasks": 8,
+      "agent_matches": 4,
+      "step_matches": 4,
+      "joint_exact": 4,
+      "origins_named": 5,
+      "median_absolute_step_error_when_named": 0,
+      "earlier_exact_later_when_named": [
+        1,
+        4,
+        0
+      ],
+      "failures": {},
+      "model_calls": 9,
+      "statuses": {
+        "supported_attribution": 5,
+        "insufficient_evidence": 3
+      }
+    }
+  ]
+}
