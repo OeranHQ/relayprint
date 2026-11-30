@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "experiment_id": "handoff-backtrace-long-v1-first_failure",
+  "dataset_revision": "1bcbbd96ba563400cededae6189833b8ea59dcae",
+  "manifest_sha256": "80af90a13b05864a6fe8c8e0d168c4cc3711b4e65f6ce7b4cbf9ffb56eb548d7",
+  "python_version": "3.9.6",
+  "implementation_sha256": {
+    "evaluation.py": "104dfe75e001d513abc3b6814bb72e20a59674fa96a42ce4be21fd5864526f6d",
+    "evidence.py": "534776c24d22f1bf85451d19f4852ac82678e95173ecf7a79ef74f3c16c44f0f",
+    "diagnosis.py": "c2491a59e8e699994b92534186c6d4668d60836c1980a4721cb25fa22100e253",
+    "model.py": "88cb83a88e6fbbc73b67a6650a3df5378a0a99d8c005febe26af0b0d7f3372a1",
+    "first_failure.py": "7608b9de972e94148f874c06e94a15fd480db24c96f3eafb5663f81e0c18eff5"
+  },
+  "design": {
+    "profiles": {
+      "P0": {
+        "profile": "P0",
+        "opaque_service": null
+      }
+    },
+    "methods": {
+      "first_failure": {
+        "method": "first_failure",
+        "model": "qwen3:8b",
+        "port": 11543,
+        "timeout": 120
+      }
+    },
+    "bootstrap": {
+      "seed": 2401,
+      "samples": 2000
+    },
+    "record_timing": true
+  },
+  "case_count": 8,
+  "original_task_groups": 8,
+  "condition_evaluations": 8,
+  "conditions": [
+    {
+      "profile": "P0",
+      "method": "first_failure",
+      "cases": 8,
+      "statuses": {
+        "insufficient_evidence": 1,
+        "supported_attribution": 4,
+        "operational_failure": 3
+      },
+      "operational_failures": 3,
+      "failure_types": {
+        "input_limit": 3
+      },
+      "attribution": {
+        "cases": 8,
+        "groups": 8,
+        "answered": 4,
+        "exact": 1,
+        "exact_agent_and_step_all_cases": 0.125,
+        "agent_accuracy": 0.375,
+        "step_accuracy": 0.125,
+        "coverage": 0.5,
+        "selective_error": 0.75
+      },
+      "profile_eligible_attribution": {
+        "cases": 8,
+        "groups": 8,
+        "answered": 4,
+        "exact": 1,
+        "exact_agent_and_step_all_cases": 0.125,
+        "agent_accuracy": 0.375,
+        "step_accuracy": 0.125,
+        "coverage": 0.5,
+        "selective_error": 0.75
+      },
+      "hidden_origin_attribution": {
+        "cases": 0,
+        "groups": 0,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": null,
+        "agent_accuracy": null,
+        "step_accuracy": null,
+        "coverage": null,
+        "selective_error": null
+      },
+      "controls": {
+        "cases": 0,
+        "status_matches": 0,
+        "origin_claims": 0
+      },
+      "total_view_bytes": 1017824,
+      "total_visible_payload_bytes": 925851,
+      "usage": {
+        "model_calls": {
+          "observed_sum": 51,
+          "cases_reporting": 8
+        },
+        "input_tokens": {
+          "observed_sum": 118030,
+          "cases_reporting": 8
+        },
+        "output_tokens": {
+          "observed_sum": 1438,
+          "cases_reporting": 8
+        }
+      }
+    }
+  ],
+  "comparisons": [],
+  "results": [
+    {
+      "case": "Hand-Crafted-42",
+      "group": "59928637d4a0e360e3606c0ad5493934463ed04ae23d9c7570f59f081cfc1aaf",
+      "profile": "P0",
+      "method": "first_failure",
+      "class": "labelled_origin",
+      "status": "insufficient_evidence",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "b58362355a54f75c6f1749ac5653b29dc9eca656c579c3cf671c4802e8642832",
+      "view_bytes": 51407,
+      "visible_payload_bytes": 45909,
+      "visible_events": 32,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 5,
+        "screen_calls": 3,
+        "input_tokens": 11684,
+        "output_tokens": 264,
+        "input_bytes": 49571,
+        "max_prompt_bytes_per_call": 12000,
+        "max_output_tokens_per_call": 400,
+        "max_windows": 12,
+        "window_turns": 12,
+        "window_stride": 10,
+        "timeout_seconds_per_request": 120,
+        "visible_turns": 32,
+        "corroboration_prompt_sha256": "bbadb7f3bdedb1db4cfc1de5da839ceae79bdb9cc4d28c5a02ae0d5fa751c8e3",
+        "screen_prompt_sha256": "72b7da81a24febb4bb6eaebdabd11911c1c166ae697b9321423e2cb7493537f7",
+        "review_prompt_sha256": "d6a2b69023c348b6bae2c23db8ee4e194226ca779c532cb9b0d8195078395167",
+        "projection": "selected fields with bounded verbatim excerpts",
+        "retries": 0,
+        "model_metadata_sha256": "164b1a4f8a0b8b5ab12d406aa56a96433d10fce356e02e4bccfffc33dd8afc0a",
+        "nominees": 6,
+        "review_turns": 18,
+        "review_excerpt_spans": 21,
+        "elapsed_ms": 41644.83
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    },
+    {
+      "case": "Hand-Crafted-28",
+      "group": "05c451c8e9d91a5157acf4c96a4c02fec8f0a07fc7ef16d5f4bca1ce842b6bcf",
+      "profile": "P0",
+      "method": "first_failure",
+      "class": "labelled_origin",
+      "status": "supported_attribution",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "c14913faee0a3606c0b5615818a62fc9b8d3ceb08e077567c55461800f6f7034",
+      "view_bytes": 43307,
+      "visible_payload_bytes": 37944,
+      "visible_events": 32,
+      "answered": true,
+      "candidate": {
+        "event_id": "turn-9",
+        "agent": "Orchestrator"
+      },
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 4,
+        "screen_calls": 3,
+        "input_tokens": 10099,
+        "output_tokens": 197,
+        "input_bytes": 37785,
+        "max_prompt_bytes_per_call": 12000,
+        "max_output_tokens_per_call": 400,
+        "max_windows": 12,
+        "window_turns": 12,
+        "window_stride": 10,
+        "timeout_seconds_per_request": 120,
+        "visible_turns": 32,
+        "corroboration_prompt_sha256": "bbadb7f3bdedb1db4cfc1de5da839ceae79bdb9cc4d28c5a02ae0d5fa751c8e3",
+        "screen_prompt_sha256": "72b7da81a24febb4bb6eaebdabd11911c1c166ae697b9321423e2cb7493537f7",
+        "review_prompt_sha256": "d6a2b69023c348b6bae2c23db8ee4e194226ca779c532cb9b0d8195078395167",
+        "projection": "selected fields with bounded verbatim excerpts",
+        "retries": 0,
+        "model_metadata_sha256": "164b1a4f8a0b8b5ab12d406aa56a96433d10fce356e02e4bccfffc33dd8afc0a",
+        "nominees": 6,
+        "review_turns": 16,
+        "review_excerpt_spans": 27,
+        "elapsed_ms": 32245.62
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": [
+        {
+          "event_id": "turn-9",
+          "field": "data.text",
+          "start": 0,
+          "end": 150
+        },
+        {
+          "event_id": "turn-10",
+          "field": "data.text"
+        }
+      ]
+    },
+    {
+      "case": "Hand-Crafted-53",
+      "group": "755b467de8ae2063f2b923623dc004fed03c53e6052b3b739e9776fe7d027e04",
+      "profile": "P0",
+      "method": "first_failure",
+      "class": "labelled_origin",
+      "status": "supported_attribution",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "502748dd0c5ef33e1c25315e3d628098225e617d57fd9352f8d5c64160d578f1",
+      "view_bytes": 34725,
+      "visible_payload_bytes": 29819,
+      "visible_events": 28,
+      "answered": true,
+      "candidate": {
+        "event_id": "turn-24",
+        "agent": "Assistant"
+      },
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 4,
+        "screen_calls": 3,
+        "input_tokens": 9453,
+        "output_tokens": 248,
+        "input_bytes": 37160,
+        "max_prompt_bytes_per_call": 12000,
+        "max_output_tokens_per_call": 400,
+        "max_windows": 12,
+        "window_turns": 12,
+        "window_stride": 10,
+        "timeout_seconds_per_request": 120,
+        "visible_turns": 28,
+        "corroboration_prompt_sha256": "bbadb7f3bdedb1db4cfc1de5da839ceae79bdb9cc4d28c5a02ae0d5fa751c8e3",
+        "screen_prompt_sha256": "72b7da81a24febb4bb6eaebdabd11911c1c166ae697b9321423e2cb7493537f7",
+        "review_prompt_sha256": "d6a2b69023c348b6bae2c23db8ee4e194226ca779c532cb9b0d8195078395167",
+        "projection": "selected fields with bounded verbatim excerpts",
+        "retries": 0,
+        "model_metadata_sha256": "164b1a4f8a0b8b5ab12d406aa56a96433d10fce356e02e4bccfffc33dd8afc0a",
+        "nominees": 6,
+        "review_turns": 19,
+        "review_excerpt_spans": 33,
+        "elapsed_ms": 35294.68
+      },
+      "origin_visible": true,
+      "agent_match": true,
+      "event_match": true,
+      "exact_match": true,
+      "mask_effect": "applied",
+      "verified_citations": [
+        {
+          "event_id": "turn-24",
+          "field": "data.text",
+          "start": 983,
+          "end": 1133
+        },
+        {
+          "event_id": "turn-25",
+          "field": "data.text",
+          "start": 424,
+          "end": 574
+        }
+      ]
+    },
+    {
+      "case": "Hand-Crafted-35",
+      "group": "f68736d7f3006e5e9cb0ff459cd306bf892e46faf98fc197367a8d8c27d95705",
+      "profile": "P0",
+      "method": "first_failure",
+      "class": "labelled_origin",
+      "status": "supported_attribution",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "d973ac9d147df649dfd5b63aaee3855da5ddbd87282015558337c3ad1af239d0",
+      "view_bytes": 58807,
+      "visible_payload_bytes": 51475,
+      "visible_events": 44,
+      "answered": true,
+      "candidate": {
+        "event_id": "turn-28",
+        "agent": "WebSurfer"
+      },
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 6,
+        "screen_calls": 5,
+        "input_tokens": 13516,
+        "output_tokens": 212,
+        "input_bytes": 54811,
+        "max_prompt_bytes_per_call": 12000,
+        "max_output_tokens_per_call": 400,
+        "max_windows": 12,
+        "window_turns": 12,
+        "window_stride": 10,
+        "timeout_seconds_per_request": 120,
+        "visible_turns": 44,
+        "corroboration_prompt_sha256": "bbadb7f3bdedb1db4cfc1de5da839ceae79bdb9cc4d28c5a02ae0d5fa751c8e3",
+        "screen_prompt_sha256": "72b7da81a24febb4bb6eaebdabd11911c1c166ae697b9321423e2cb7493537f7",
+        "review_prompt_sha256": "d6a2b69023c348b6bae2c23db8ee4e194226ca779c532cb9b0d8195078395167",
+        "projection": "selected fields with bounded verbatim excerpts",
+        "retries": 0,
+        "model_metadata_sha256": "164b1a4f8a0b8b5ab12d406aa56a96433d10fce356e02e4bccfffc33dd8afc0a",
+        "nominees": 9,
+        "review_turns": 27,
+        "review_excerpt_spans": 48,
+        "elapsed_ms": 131867.86
+      },
+      "origin_visible": true,
+      "agent_match": true,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": [
+        {
+          "event_id": "turn-28",
+          "field": "data.text",
+          "start": 0,
+          "end": 75
+        },
+        {
+          "event_id": "turn-29",
+          "field": "data.text",
+          "start": 0,
+          "end": 75
+        }
+      ]
+    },
+    {
+      "case": "Hand-Crafted-36",
+      "group": "4418b695cd0246458376032d1b30665127b2de281cbf634874cf1072963751b9",
+      "profile": "P0",
+      "method": "first_failure",
+      "class": "labelled_origin",
+      "status": "operational_failure",
+      "failure_type": "input_limit",
+      "profile_eligible": true,
+      "view_hash": "7ba6dd4b665ebf35c4c8f8fccf9758f984faac6fe534bc994f7dcb996b5c2849",
+      "view_bytes": 146692,
+      "visible_payload_bytes": 132242,
+      "visible_events": 91,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 9,
+        "screen_calls": 9,
+        "input_tokens": 20586,
+        "output_tokens": 97,
+        "input_bytes": 81592,
+        "max_prompt_bytes_per_call": 12000,
+        "max_output_tokens_per_call": 400,
+        "max_windows": 12,
+        "window_turns": 12,
+        "window_stride": 10,
+        "timeout_seconds_per_request": 120,
+        "visible_turns": 91,
+        "corroboration_prompt_sha256": "bbadb7f3bdedb1db4cfc1de5da839ceae79bdb9cc4d28c5a02ae0d5fa751c8e3",
+        "screen_prompt_sha256": "72b7da81a24febb4bb6eaebdabd11911c1c166ae697b9321423e2cb7493537f7",
+        "review_prompt_sha256": "d6a2b69023c348b6bae2c23db8ee4e194226ca779c532cb9b0d8195078395167",
+        "projection": "selected fields with bounded verbatim excerpts",
+        "retries": 0,
+        "model_metadata_sha256": "164b1a4f8a0b8b5ab12d406aa56a96433d10fce356e02e4bccfffc33dd8afc0a",
+        "nominees": 18,
+        "elapsed_ms": 176334.18
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    },
+    {
+      "case": "Hand-Crafted-56",
+      "group": "3c01960b25026f31ab043775d8c7b37374fe030cc75845612c3e3b69b73158c7",
+      "profile": "P0",
+      "method": "first_failure",
+      "class": "labelled_origin",
+      "status": "operational_failure",
+      "failure_type": "input_limit",
+      "profile_eligible": true,
+      "view_hash": "48b5bb7d86120a87060c033c0a84229591949ac5e1a397f335bb90b532e1d67a",
+      "view_bytes": 201930,
+      "visible_payload_bytes": 181598,
+      "visible_events": 129,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 0,
+        "screen_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "input_bytes": 0,
+        "max_prompt_bytes_per_call": 12000,
+        "max_output_tokens_per_call": 400,
+        "max_windows": 12,
+        "window_turns": 12,
+        "window_stride": 10,
+        "timeout_seconds_per_request": 120,
+        "visible_turns": 129,
+        "corroboration_prompt_sha256": "bbadb7f3bdedb1db4cfc1de5da839ceae79bdb9cc4d28c5a02ae0d5fa751c8e3",
+        "screen_prompt_sha256": "72b7da81a24febb4bb6eaebdabd11911c1c166ae697b9321423e2cb7493537f7",
+        "review_prompt_sha256": "d6a2b69023c348b6bae2c23db8ee4e194226ca779c532cb9b0d8195078395167",
+        "projection": "selected fields with bounded verbatim excerpts",
+        "retries": 0,
+        "elapsed_ms": 0.06
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    },
+    {
+      "case": "Hand-Crafted-30",
+      "group": "3e22be39241a9e714916bb292a9dadf159dd81008706cc58b7c101a9cd29f78e",
+      "profile": "P0",
+      "method": "first_failure",
+      "class": "labelled_origin",
+      "status": "operational_failure",
+      "failure_type": "input_limit",
+      "profile_eligible": true,
+      "view_hash": "1604d6efa1f56abcd1a4412269283d9ef407eb1dc1064e6c4e7a76a98ceeb932",
+      "view_bytes": 347402,
+      "visible_payload_bytes": 328329,
+      "visible_events": 121,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 12,
+        "screen_calls": 12,
+        "input_tokens": 27965,
+        "output_tokens": 134,
+        "input_bytes": 112157,
+        "max_prompt_bytes_per_call": 12000,
+        "max_output_tokens_per_call": 400,
+        "max_windows": 12,
+        "window_turns": 12,
+        "window_stride": 10,
+        "timeout_seconds_per_request": 120,
+        "visible_turns": 121,
+        "corroboration_prompt_sha256": "bbadb7f3bdedb1db4cfc1de5da839ceae79bdb9cc4d28c5a02ae0d5fa751c8e3",
+        "screen_prompt_sha256": "72b7da81a24febb4bb6eaebdabd11911c1c166ae697b9321423e2cb7493537f7",
+        "review_prompt_sha256": "d6a2b69023c348b6bae2c23db8ee4e194226ca779c532cb9b0d8195078395167",
+        "projection": "selected fields with bounded verbatim excerpts",
+        "retries": 0,
+        "model_metadata_sha256": "164b1a4f8a0b8b5ab12d406aa56a96433d10fce356e02e4bccfffc33dd8afc0a",
+        "nominees": 24,
+        "elapsed_ms": 351082.7
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    },
+    {
+      "case": "Hand-Crafted-9",
+      "group": "9aa66023aa0f702c1dc724689eac758f7017c56a0d0c1900cb5d2b6dc3db1b9c",
+      "profile": "P0",
+      "method": "first_failure",
+      "class": "labelled_origin",
+      "status": "supported_attribution",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "ab7ce7094302e7a491b05805eaf7192eafe2fe4867e270d512ddd2f6fb296926",
+      "view_bytes": 133554,
+      "visible_payload_bytes": 118535,
+      "visible_events": 95,
+      "answered": true,
+      "candidate": {
+        "event_id": "turn-28",
+        "agent": "Orchestrator"
+      },
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 11,
+        "screen_calls": 10,
+        "input_tokens": 24727,
+        "output_tokens": 286,
+        "input_bytes": 99050,
+        "max_prompt_bytes_per_call": 12000,
+        "max_output_tokens_per_call": 400,
+        "max_windows": 12,
+        "window_turns": 12,
+        "window_stride": 10,
+        "timeout_seconds_per_request": 120,
+        "visible_turns": 95,
+        "corroboration_prompt_sha256": "bbadb7f3bdedb1db4cfc1de5da839ceae79bdb9cc4d28c5a02ae0d5fa751c8e3",
+        "screen_prompt_sha256": "72b7da81a24febb4bb6eaebdabd11911c1c166ae697b9321423e2cb7493537f7",
+        "review_prompt_sha256": "d6a2b69023c348b6bae2c23db8ee4e194226ca779c532cb9b0d8195078395167",
+        "projection": "selected fields with bounded verbatim excerpts",
+        "retries": 0,
+        "model_metadata_sha256": "164b1a4f8a0b8b5ab12d406aa56a96433d10fce356e02e4bccfffc33dd8afc0a",
+        "nominees": 19,
+        "review_turns": 54,
+        "review_excerpt_spans": 120,
+        "elapsed_ms": 351786.26
+      },
+      "origin_visible": true,
+      "agent_match": true,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": [
+        {
+          "event_id": "turn-28",
+          "field": "data.text",
+          "start": 222,
+          "end": 231
+        },
+        {
+          "event_id": "turn-32",
+          "field": "data.text",
+          "start": 283,
+          "end": 292
+        }
+      ]
+    }
+  ]
+}

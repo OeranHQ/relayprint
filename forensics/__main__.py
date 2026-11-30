@@ -45,7 +45,7 @@ def parser():
     report.add_argument("--profile", choices=[f"P{i}" for i in range(6)], default="P0")
     report.add_argument("--opaque-service", help="Hide one service's internal records")
     report.add_argument("--method", default="constraints",
-                        choices=["constraints", "earliest_violation", "last_action", "random", "single_call", "first_failure"])
+                        choices=["constraints", "earliest_violation", "last_action", "random", "single_call", "first_failure", "backtrace"])
     report.add_argument("--model", help="Installed local Ollama model for model-based investigation")
     report.add_argument("--model-port", type=int, default=11434)
     report.add_argument("--output-format", choices=["txt", "json"], default="txt")
@@ -79,12 +79,12 @@ def main(argv=None):
         elif args.command == "investigate":
             from .evidence import normalize
             options = {}
-            if args.method in ("single_call", "first_failure"):
+            if args.method in ("single_call", "first_failure", "backtrace"):
                 if not args.model:
                     raise ValueError("Set --model to the name of an installed local Ollama model.")
                 options = {"model": args.model, "port": args.model_port}
             elif args.model:
-                raise ValueError("--model requires a model-based method (single_call, first_failure).")
+                raise ValueError("--model requires a model-based method (single_call, first_failure, backtrace).")
             result = investigation(normalize(read_evidence(args.input), format=args.format), args.profile,
                                    args.opaque_service, args.method, **options)
             value = (json.dumps(result, indent=2, ensure_ascii=False) + "\n"

@@ -1,0 +1,39 @@
+{
+  "experiment": "handoff-backtrace-long-v1",
+  "model": "qwen3:8b",
+  "design": "Frozen before inspecting fresh results. Exact actor and zero-based step on all eight P0 cases, stratified by 20\u201349 and 50+ turns. No tuning on fresh cases.",
+  "split_sha256": "157460751901eddb759b49c350f9b160cd8d10e728ba3008973b3e08aa1d624b",
+  "baseline": {
+    "__init__.py": "3a9864e54803b10f685ce07d4e26cd11f8295039dc6ee0a889d599d8d87c5b35",
+    "__main__.py": "010c5037718838818678f691fa634261289bc6fa0f09fecf2c1e0754d4e689a2",
+    "diagnosis.py": "c2491a59e8e699994b92534186c6d4668d60836c1980a4721cb25fa22100e253",
+    "evaluation.py": "104dfe75e001d513abc3b6814bb72e20a59674fa96a42ce4be21fd5864526f6d",
+    "evidence.py": "534776c24d22f1bf85451d19f4852ac82678e95173ecf7a79ef74f3c16c44f0f",
+    "first_failure.py": "7608b9de972e94148f874c06e94a15fd480db24c96f3eafb5663f81e0c18eff5",
+    "model.py": "88cb83a88e6fbbc73b67a6650a3df5378a0a99d8c005febe26af0b0d7f3372a1",
+    "report.py": "9dc24a9f86f2848ef74cd453b301736e131cb29fc07b6a0f857ad990200e8a77",
+    "server.py": "dd0c346d0504b7f402efcea9ba321c10f243ea4e751a2132b9e0d6f4fdbca9df",
+    "store.py": "6b42b7abf752f44d1ec7cd522e177555ddd7153abfff85fa629ea71261b857ec"
+  },
+  "candidate": {
+    "__init__.py": "3a9864e54803b10f685ce07d4e26cd11f8295039dc6ee0a889d599d8d87c5b35",
+    "__main__.py": "c4d77631af989bcc39caeed4b07ed25168d81094ed9e5d669593eae796242c21",
+    "backtrace.py": "0469c91b6c3ecb70b66036571ea45999e876fc9cbd3d70fbe68d557860c51cc9",
+    "diagnosis.py": "04704f2295f4c9ffaf1d28a3cf16f997ce816a1b8bff6a87bb2331b2a8252e37",
+    "evaluation.py": "72d281bd2704979fa6b5b32224e34a6c9a2ae9e5e0f0cf0643efb23d4960e28d",
+    "evidence.py": "534776c24d22f1bf85451d19f4852ac82678e95173ecf7a79ef74f3c16c44f0f",
+    "first_failure.py": "7608b9de972e94148f874c06e94a15fd480db24c96f3eafb5663f81e0c18eff5",
+    "model.py": "88cb83a88e6fbbc73b67a6650a3df5378a0a99d8c005febe26af0b0d7f3372a1",
+    "report.py": "9dc24a9f86f2848ef74cd453b301736e131cb29fc07b6a0f857ad990200e8a77",
+    "server.py": "dd0c346d0504b7f402efcea9ba321c10f243ea4e751a2132b9e0d6f4fdbca9df",
+    "store.py": "6b42b7abf752f44d1ec7cd522e177555ddd7153abfff85fa629ea71261b857ec"
+  },
+  "scripts": {
+    "prepare_backtrace.py": "eeac613e68140fe1b3745b8fcd16fc2984f00f0cdefa8615d1289cc687456c53",
+    "compare_backtrace.py": "0f68874061c11e3e68a2c4b5cb38e8c150e9bea28f889b241156803251b3f302"
+  },
+  "private_manifests": {
+    "first_failure.json": "80af90a13b05864a6fe8c8e0d168c4cc3711b4e65f6ce7b4cbf9ffb56eb548d7",
+    "backtrace.json": "f813ca5b0e1535929297e5394ea77f556b322c40bf3c1778e52f2020115611fb"
+  }
+}

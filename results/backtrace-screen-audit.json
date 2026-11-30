@@ -1,0 +1,195 @@
+{
+  "replayed_conditions": 6,
+  "screen_sha256": "72b7da81a24febb4bb6eaebdabd11911c1c166ae697b9321423e2cb7493537f7",
+  "model_metadata_sha256": "164b1a4f8a0b8b5ab12d406aa56a96433d10fce356e02e4bccfffc33dd8afc0a",
+  "rows": [
+    {
+      "case": "Hand-Crafted-10",
+      "gold": {
+        "agent": "Orchestrator",
+        "event_id": "turn-9"
+      },
+      "prediction": {
+        "event_id": "turn-31",
+        "agent": "WebSurfer"
+      },
+      "view_hash": "dfbc48bef9c2c1b255bb45e4e5d41d9fb52e382be6b15509bf00f389995f9b28",
+      "eligible": true,
+      "gold_nominated_on_replay": false,
+      "windows": [
+        {
+          "start": 0,
+          "stop": 12,
+          "selected": [
+            4,
+            8
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 2326,
+        "output_tokens": 9,
+        "input_bytes": 9479
+      }
+    },
+    {
+      "case": "Hand-Crafted-5",
+      "gold": {
+        "agent": "WebSurfer",
+        "event_id": "turn-12"
+      },
+      "prediction": {
+        "event_id": "turn-3",
+        "agent": "Orchestrator"
+      },
+      "view_hash": "08f68346785d32e802e8db3b9de156a05a3c9e1c0869923e73c855ab35351cda",
+      "eligible": true,
+      "gold_nominated_on_replay": true,
+      "windows": [
+        {
+          "start": 10,
+          "stop": 20,
+          "selected": [
+            12,
+            16
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 1517,
+        "output_tokens": 11,
+        "input_bytes": 6034
+      }
+    },
+    {
+      "case": "Hand-Crafted-31",
+      "gold": {
+        "agent": "Orchestrator",
+        "event_id": "turn-9"
+      },
+      "prediction": {
+        "event_id": "turn-4",
+        "agent": "WebSurfer"
+      },
+      "view_hash": "cef18efa19262c3b5f5ca41409906c6b2b28be02273212f019b9ecd0caa272aa",
+      "eligible": true,
+      "gold_nominated_on_replay": true,
+      "windows": [
+        {
+          "start": 0,
+          "stop": 12,
+          "selected": [
+            4,
+            9
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 2497,
+        "output_tokens": 9,
+        "input_bytes": 9410
+      }
+    },
+    {
+      "case": "Hand-Crafted-19",
+      "gold": {
+        "agent": "Orchestrator",
+        "event_id": "turn-50"
+      },
+      "prediction": {
+        "event_id": "turn-12",
+        "agent": "WebSurfer"
+      },
+      "view_hash": "048e89e5157dea5ea26636bb39c1fb8e1ca348afb4d6a03b30a90e610e205fa8",
+      "eligible": true,
+      "gold_nominated_on_replay": false,
+      "windows": [
+        {
+          "start": 40,
+          "stop": 52,
+          "selected": [
+            44,
+            48
+          ]
+        },
+        {
+          "start": 50,
+          "stop": 62,
+          "selected": [
+            53,
+            60
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 5018,
+        "output_tokens": 22,
+        "input_bytes": 20091
+      }
+    },
+    {
+      "case": "Hand-Crafted-37",
+      "gold": {
+        "agent": "WebSurfer",
+        "event_id": "turn-4"
+      },
+      "prediction": {
+        "event_id": "turn-3",
+        "agent": "Orchestrator"
+      },
+      "view_hash": "8fc2940633937e0dfc5b5ad9603ffcedcc1d0d7db3db6675dc52645921e17aa5",
+      "eligible": true,
+      "gold_nominated_on_replay": false,
+      "windows": [
+        {
+          "start": 0,
+          "stop": 12,
+          "selected": [
+            3,
+            8
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 2428,
+        "output_tokens": 9,
+        "input_bytes": 9964
+      }
+    },
+    {
+      "case": "Hand-Crafted-2",
+      "gold": {
+        "agent": "WebSurfer",
+        "event_id": "turn-4"
+      },
+      "prediction": {
+        "event_id": "turn-9",
+        "agent": "Orchestrator"
+      },
+      "view_hash": "085e11f05370faab0c34dfae558f19a823fdba8eb4f3a6d2be90065e3e0c4953",
+      "eligible": true,
+      "gold_nominated_on_replay": false,
+      "windows": [
+        {
+          "start": 0,
+          "stop": 12,
+          "selected": [
+            11,
+            9
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 2622,
+        "output_tokens": 10,
+        "input_bytes": 9961
+      }
+    }
+  ]
+}
