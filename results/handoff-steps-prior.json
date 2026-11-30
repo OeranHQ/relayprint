@@ -1,0 +1,515 @@
+{
+  "schema_version": 1,
+  "experiment_id": "handoff-step-v2-backtrace",
+  "dataset_revision": "1bcbbd96ba563400cededae6189833b8ea59dcae",
+  "manifest_sha256": "e0d08e844eb2614f2cc53233f806aee786d0853d79aa238fda9d047902132e06",
+  "python_version": "3.9.6",
+  "implementation_sha256": {
+    "evaluation.py": "72d281bd2704979fa6b5b32224e34a6c9a2ae9e5e0f0cf0643efb23d4960e28d",
+    "evidence.py": "534776c24d22f1bf85451d19f4852ac82678e95173ecf7a79ef74f3c16c44f0f",
+    "diagnosis.py": "04704f2295f4c9ffaf1d28a3cf16f997ce816a1b8bff6a87bb2331b2a8252e37",
+    "model.py": "88cb83a88e6fbbc73b67a6650a3df5378a0a99d8c005febe26af0b0d7f3372a1",
+    "first_failure.py": "7608b9de972e94148f874c06e94a15fd480db24c96f3eafb5663f81e0c18eff5",
+    "backtrace.py": "0469c91b6c3ecb70b66036571ea45999e876fc9cbd3d70fbe68d557860c51cc9"
+  },
+  "design": {
+    "profiles": {
+      "P0": {
+        "profile": "P0",
+        "opaque_service": null
+      }
+    },
+    "methods": {
+      "backtrace": {
+        "method": "backtrace",
+        "model": "qwen3:8b",
+        "port": 11543,
+        "timeout": 120
+      }
+    },
+    "bootstrap": {
+      "seed": 2401,
+      "samples": 2000
+    },
+    "record_timing": true
+  },
+  "case_count": 8,
+  "original_task_groups": 8,
+  "condition_evaluations": 8,
+  "conditions": [
+    {
+      "profile": "P0",
+      "method": "backtrace",
+      "cases": 8,
+      "statuses": {
+        "insufficient_evidence": 8
+      },
+      "operational_failures": 0,
+      "failure_types": {},
+      "attribution": {
+        "cases": 8,
+        "groups": 8,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": 0.0,
+        "agent_accuracy": 0.0,
+        "step_accuracy": 0.0,
+        "coverage": 0.0,
+        "selective_error": null
+      },
+      "profile_eligible_attribution": {
+        "cases": 8,
+        "groups": 8,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": 0.0,
+        "agent_accuracy": 0.0,
+        "step_accuracy": 0.0,
+        "coverage": 0.0,
+        "selective_error": null
+      },
+      "hidden_origin_attribution": {
+        "cases": 0,
+        "groups": 0,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": null,
+        "agent_accuracy": null,
+        "step_accuracy": null,
+        "coverage": null,
+        "selective_error": null
+      },
+      "controls": {
+        "cases": 0,
+        "status_matches": 0,
+        "origin_claims": 0
+      },
+      "total_view_bytes": 654900,
+      "total_visible_payload_bytes": 577937,
+      "usage": {
+        "model_calls": {
+          "observed_sum": 46,
+          "cases_reporting": 8
+        },
+        "input_tokens": {
+          "observed_sum": 86258,
+          "cases_reporting": 8
+        },
+        "output_tokens": {
+          "observed_sum": 3329,
+          "cases_reporting": 8
+        }
+      }
+    }
+  ],
+  "comparisons": [],
+  "results": [
+    {
+      "case": "Hand-Crafted-21",
+      "group": "2d94423bd7a33df27481e088525f6d1ae9ef49541a2fcc692a56bfb417e3bbd6",
+      "profile": "P0",
+      "method": "backtrace",
+      "class": "labelled_origin",
+      "status": "insufficient_evidence",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "fc7a418c01e1ee3484c1ee0ffb5215780cd35350852cf4206239c888a9d83049",
+      "view_bytes": 38126,
+      "visible_payload_bytes": 33650,
+      "visible_events": 25,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 6,
+        "input_tokens": 9016,
+        "output_tokens": 405,
+        "input_bytes": 38446,
+        "protocol": "handoff-backtrace-v1",
+        "visible_turns": 25,
+        "max_hops": 3,
+        "context_tokens": 16384,
+        "output_tokens_per_call": 400,
+        "prompt_bytes_per_call": 12000,
+        "timeout_per_request": 120,
+        "retries": 0,
+        "prompt_sha256": "08af38c43c9f43d08b24658593351ac84e552b7689321b407d0ebd46285ce9f0",
+        "model_metadata_sha256": "a6004a7e76abebcab216d844cadfdc68a7f16950c2c638bed02cf1136719ef65",
+        "backward_path": [
+          "turn-17",
+          "turn-14",
+          "turn-13",
+          "turn-10"
+        ],
+        "focus_handoff": [
+          "turn-14",
+          "turn-16",
+          "turn-17"
+        ],
+        "elapsed_ms": 40724.29
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    },
+    {
+      "case": "Hand-Crafted-25",
+      "group": "f7ed797fae688c94da05fb22f9202098978f243ae71a2e57406f5e2168fbd8c2",
+      "profile": "P0",
+      "method": "backtrace",
+      "class": "labelled_origin",
+      "status": "insufficient_evidence",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "0e391ff5e1dfa0d43dfab344a8717912ea639bbbcc9b8b0acd4975f0e827c87b",
+      "view_bytes": 31604,
+      "visible_payload_bytes": 27858,
+      "visible_events": 20,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 6,
+        "input_tokens": 9821,
+        "output_tokens": 432,
+        "input_bytes": 40797,
+        "protocol": "handoff-backtrace-v1",
+        "visible_turns": 20,
+        "max_hops": 3,
+        "context_tokens": 16384,
+        "output_tokens_per_call": 400,
+        "prompt_bytes_per_call": 12000,
+        "timeout_per_request": 120,
+        "retries": 0,
+        "prompt_sha256": "08af38c43c9f43d08b24658593351ac84e552b7689321b407d0ebd46285ce9f0",
+        "model_metadata_sha256": "a6004a7e76abebcab216d844cadfdc68a7f16950c2c638bed02cf1136719ef65",
+        "backward_path": [
+          "turn-19",
+          "turn-14",
+          "turn-13",
+          "turn-10"
+        ],
+        "focus_handoff": [
+          "turn-14",
+          "turn-16",
+          "turn-17"
+        ],
+        "elapsed_ms": 80879.26
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    },
+    {
+      "case": "Hand-Crafted-17",
+      "group": "48068e0b416bcd80adccaa4aec7e620c4bde8eae4a7e2d60c0eb1e108d84c38b",
+      "profile": "P0",
+      "method": "backtrace",
+      "class": "labelled_origin",
+      "status": "insufficient_evidence",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "1383b73c28eabf8f5d75246e7c1a44257ed8b18180e12696da511bbb5be26b21",
+      "view_bytes": 56899,
+      "visible_payload_bytes": 50757,
+      "visible_events": 37,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 6,
+        "input_tokens": 12810,
+        "output_tokens": 477,
+        "input_bytes": 49905,
+        "protocol": "handoff-backtrace-v1",
+        "visible_turns": 37,
+        "max_hops": 3,
+        "context_tokens": 16384,
+        "output_tokens_per_call": 400,
+        "prompt_bytes_per_call": 12000,
+        "timeout_per_request": 120,
+        "retries": 0,
+        "prompt_sha256": "08af38c43c9f43d08b24658593351ac84e552b7689321b407d0ebd46285ce9f0",
+        "model_metadata_sha256": "a6004a7e76abebcab216d844cadfdc68a7f16950c2c638bed02cf1136719ef65",
+        "backward_path": [
+          "turn-36",
+          "turn-30",
+          "turn-29",
+          "turn-21"
+        ],
+        "focus_handoff": [
+          "turn-30",
+          "turn-32",
+          "turn-33"
+        ],
+        "elapsed_ms": 201160.89
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    },
+    {
+      "case": "Hand-Crafted-16",
+      "group": "4c807788a3f8e8bf12cf8473461043415d68e0366666b62a5fa35b779c78aa3e",
+      "profile": "P0",
+      "method": "backtrace",
+      "class": "labelled_origin",
+      "status": "insufficient_evidence",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "4281c1d26b46fa2a6924dff6cc52e6ecdd91b8577c027dd099a254475674180c",
+      "view_bytes": 36675,
+      "visible_payload_bytes": 32914,
+      "visible_events": 21,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 6,
+        "input_tokens": 8816,
+        "output_tokens": 474,
+        "input_bytes": 36292,
+        "protocol": "handoff-backtrace-v1",
+        "visible_turns": 21,
+        "max_hops": 3,
+        "context_tokens": 16384,
+        "output_tokens_per_call": 400,
+        "prompt_bytes_per_call": 12000,
+        "timeout_per_request": 120,
+        "retries": 0,
+        "prompt_sha256": "08af38c43c9f43d08b24658593351ac84e552b7689321b407d0ebd46285ce9f0",
+        "model_metadata_sha256": "a6004a7e76abebcab216d844cadfdc68a7f16950c2c638bed02cf1136719ef65",
+        "backward_path": [
+          "turn-17",
+          "turn-14",
+          "turn-13",
+          "turn-12"
+        ],
+        "focus_handoff": [
+          "turn-14",
+          "turn-16",
+          "turn-17"
+        ],
+        "elapsed_ms": 171714.39
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    },
+    {
+      "case": "Hand-Crafted-23",
+      "group": "9e961460efcd68ddc3496e2ce2757b7b8b0679ea47a8055ffeb07aea0016e31c",
+      "profile": "P0",
+      "method": "backtrace",
+      "class": "labelled_origin",
+      "status": "insufficient_evidence",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "c083ef40bbd590590c30191fd36778f57a4cd723e3ac7b2dd8eca87781a1e617",
+      "view_bytes": 95187,
+      "visible_payload_bytes": 83279,
+      "visible_events": 74,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 6,
+        "input_tokens": 12987,
+        "output_tokens": 388,
+        "input_bytes": 54320,
+        "protocol": "handoff-backtrace-v1",
+        "visible_turns": 74,
+        "max_hops": 3,
+        "context_tokens": 16384,
+        "output_tokens_per_call": 400,
+        "prompt_bytes_per_call": 12000,
+        "timeout_per_request": 120,
+        "retries": 0,
+        "prompt_sha256": "08af38c43c9f43d08b24658593351ac84e552b7689321b407d0ebd46285ce9f0",
+        "model_metadata_sha256": "a6004a7e76abebcab216d844cadfdc68a7f16950c2c638bed02cf1136719ef65",
+        "backward_path": [
+          "turn-40",
+          "turn-39",
+          "turn-35",
+          "turn-33"
+        ],
+        "focus_handoff": [
+          "turn-33",
+          "turn-35",
+          "turn-36",
+          "turn-37"
+        ],
+        "elapsed_ms": 239733.58
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    },
+    {
+      "case": "Hand-Crafted-13",
+      "group": "97391ec8230aa29e6bb8c985270422e195b4b38b130398830e2f2d37348b335c",
+      "profile": "P0",
+      "method": "backtrace",
+      "class": "labelled_origin",
+      "status": "insufficient_evidence",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "5e10b376aec3707204f9dbc3a8a954224889bbbc2a5f8317fcaf2045ad82229e",
+      "view_bytes": 64955,
+      "visible_payload_bytes": 56270,
+      "visible_events": 53,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 6,
+        "input_tokens": 15312,
+        "output_tokens": 439,
+        "input_bytes": 60824,
+        "protocol": "handoff-backtrace-v1",
+        "visible_turns": 53,
+        "max_hops": 3,
+        "context_tokens": 16384,
+        "output_tokens_per_call": 400,
+        "prompt_bytes_per_call": 12000,
+        "timeout_per_request": 120,
+        "retries": 0,
+        "prompt_sha256": "08af38c43c9f43d08b24658593351ac84e552b7689321b407d0ebd46285ce9f0",
+        "model_metadata_sha256": "a6004a7e76abebcab216d844cadfdc68a7f16950c2c638bed02cf1136719ef65",
+        "backward_path": [
+          "turn-41",
+          "turn-35",
+          "turn-30",
+          "turn-3"
+        ],
+        "focus_handoff": [
+          "turn-41",
+          "turn-43",
+          "turn-44"
+        ],
+        "elapsed_ms": 232724.86
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    },
+    {
+      "case": "Hand-Crafted-50",
+      "group": "9edb55e32101a8d46d662e9d50fc4e6702671885600e763e496885959dbeafc1",
+      "profile": "P0",
+      "method": "backtrace",
+      "class": "labelled_origin",
+      "status": "insufficient_evidence",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "680909816756e20c919667f75683cac6dbfb414ce819bf310865a9a0d3f4cb4d",
+      "view_bytes": 155510,
+      "visible_payload_bytes": 137659,
+      "visible_events": 113,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 4,
+        "input_tokens": 5281,
+        "output_tokens": 310,
+        "input_bytes": 23136,
+        "protocol": "handoff-backtrace-v1",
+        "visible_turns": 113,
+        "max_hops": 3,
+        "context_tokens": 16384,
+        "output_tokens_per_call": 400,
+        "prompt_bytes_per_call": 12000,
+        "timeout_per_request": 120,
+        "retries": 0,
+        "prompt_sha256": "08af38c43c9f43d08b24658593351ac84e552b7689321b407d0ebd46285ce9f0",
+        "model_metadata_sha256": "a6004a7e76abebcab216d844cadfdc68a7f16950c2c638bed02cf1136719ef65",
+        "backward_path": [
+          "turn-10",
+          "turn-1"
+        ],
+        "focus_handoff": [
+          "turn-3",
+          "turn-5",
+          "turn-6"
+        ],
+        "elapsed_ms": 97775.23
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    },
+    {
+      "case": "Hand-Crafted-15",
+      "group": "28509a39c1be2f39ad59c0d2dd4d938321c6a14ceef32adfacdccbad79d210d1",
+      "profile": "P0",
+      "method": "backtrace",
+      "class": "labelled_origin",
+      "status": "insufficient_evidence",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "44c842c453b6a9f9baa7ac89a2be1827a8d2c0e6aa0ea00469ad20f7859af105",
+      "view_bytes": 175944,
+      "visible_payload_bytes": 155550,
+      "visible_events": 129,
+      "answered": false,
+      "candidate": null,
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 6,
+        "input_tokens": 12215,
+        "output_tokens": 404,
+        "input_bytes": 50985,
+        "protocol": "handoff-backtrace-v1",
+        "visible_turns": 129,
+        "max_hops": 3,
+        "context_tokens": 16384,
+        "output_tokens_per_call": 400,
+        "prompt_bytes_per_call": 12000,
+        "timeout_per_request": 120,
+        "retries": 0,
+        "prompt_sha256": "08af38c43c9f43d08b24658593351ac84e552b7689321b407d0ebd46285ce9f0",
+        "model_metadata_sha256": "a6004a7e76abebcab216d844cadfdc68a7f16950c2c638bed02cf1136719ef65",
+        "backward_path": [
+          "turn-128",
+          "turn-123",
+          "turn-121",
+          "turn-120"
+        ],
+        "focus_handoff": [
+          "turn-121",
+          "turn-123",
+          "turn-124"
+        ],
+        "elapsed_ms": 161190.36
+      },
+      "origin_visible": true,
+      "agent_match": false,
+      "event_match": false,
+      "exact_match": false,
+      "mask_effect": "applied",
+      "verified_citations": []
+    }
+  ]
+}

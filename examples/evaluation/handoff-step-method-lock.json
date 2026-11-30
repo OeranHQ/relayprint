@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "__init__.py": "3a9864e54803b10f685ce07d4e26cd11f8295039dc6ee0a889d599d8d87c5b35",
+    "__main__.py": "c4d77631af989bcc39caeed4b07ed25168d81094ed9e5d669593eae796242c21",
+    "backtrace.py": "0469c91b6c3ecb70b66036571ea45999e876fc9cbd3d70fbe68d557860c51cc9",
+    "diagnosis.py": "04704f2295f4c9ffaf1d28a3cf16f997ce816a1b8bff6a87bb2331b2a8252e37",
+    "evaluation.py": "72d281bd2704979fa6b5b32224e34a6c9a2ae9e5e0f0cf0643efb23d4960e28d",
+    "evidence.py": "534776c24d22f1bf85451d19f4852ac82678e95173ecf7a79ef74f3c16c44f0f",
+    "first_failure.py": "7608b9de972e94148f874c06e94a15fd480db24c96f3eafb5663f81e0c18eff5",
+    "model.py": "88cb83a88e6fbbc73b67a6650a3df5378a0a99d8c005febe26af0b0d7f3372a1",
+    "report.py": "9dc24a9f86f2848ef74cd453b301736e131cb29fc07b6a0f857ad990200e8a77",
+    "server.py": "dd0c346d0504b7f402efcea9ba321c10f243ea4e751a2132b9e0d6f4fdbca9df",
+    "store.py": "6b42b7abf752f44d1ec7cd522e177555ddd7153abfff85fa629ea71261b857ec"
+  },
+  "candidate": {
+    "__init__.py": "3a9864e54803b10f685ce07d4e26cd11f8295039dc6ee0a889d599d8d87c5b35",
+    "__main__.py": "297d17109c9a7ef98b28d53d12497b2718231f97f1f0d82e38f622d706faf9cb",
+    "backtrace.py": "9aca4e4fbe18cf8cfec7b326c773d1a63e92ac1f19e661b247ed23d932b17c41",
+    "diagnosis.py": "6b958088e7d0899b5ebb30b3d3b316c61e5315db4dcd64337e4ccc0d2ef44777",
+    "evaluation.py": "6b2507bcab47f7e77acaba7e16f027498c4952bd50fc9adf6ff0567de875d6a6",
+    "evidence.py": "534776c24d22f1bf85451d19f4852ac82678e95173ecf7a79ef74f3c16c44f0f",
+    "first_failure.py": "7608b9de972e94148f874c06e94a15fd480db24c96f3eafb5663f81e0c18eff5",
+    "handoff_steps.py": "bddb6647b8d0695323883c65c826c86da080319f332b10b9aab1aec6db8bfba1",
+    "model.py": "88cb83a88e6fbbc73b67a6650a3df5378a0a99d8c005febe26af0b0d7f3372a1",
+    "report.py": "9dc24a9f86f2848ef74cd453b301736e131cb29fc07b6a0f857ad990200e8a77",
+    "server.py": "dd0c346d0504b7f402efcea9ba321c10f243ea4e751a2132b9e0d6f4fdbca9df",
+    "store.py": "6b42b7abf752f44d1ec7cd522e177555ddd7153abfff85fa629ea71261b857ec"
+  },
+  "split": "a1aef0a6b7d1dcec5eb372f6c3c592ed7e002bf7c6bc2fe9ef15a4e0c2c9b1f8",
+  "primary": "Joint actor and step across eight independent, blind P0 cases, all failures included.",
+  "secondary": "Accuracy when retrieval includes the label; separate controlled comparison supplying first label-containing exchange and terminal anchor.",
+  "development": "After examining only the two labelled development cases, added two source-observable role checks before inspecting any fresh outcomes."
+}

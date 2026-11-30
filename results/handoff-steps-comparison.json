@@ -1,0 +1,128 @@
+{
+  "selected_handoffs": 8,
+  "correct_handoffs": 1,
+  "prior_exact_within_correct_handoffs": 0,
+  "revised_exact_within_correct_handoffs": 0,
+  "experiment": "handoff-step-v2",
+  "summary": {
+    "backtrace": {
+      "all": {
+        "tasks": 8,
+        "named": 0,
+        "agent_matches": 0,
+        "exact_steps": 0,
+        "joint_exact": 0,
+        "earlier": 0,
+        "later": 0,
+        "median_absolute_distance_when_named": null,
+        "statuses": {
+          "insufficient_evidence": 8
+        },
+        "failures": {},
+        "calls": 46,
+        "input_tokens_reported": 86258,
+        "output_tokens_reported": 3329
+      },
+      "20-49": {
+        "tasks": 4,
+        "named": 0,
+        "agent_matches": 0,
+        "exact_steps": 0,
+        "joint_exact": 0,
+        "earlier": 0,
+        "later": 0,
+        "median_absolute_distance_when_named": null,
+        "statuses": {
+          "insufficient_evidence": 4
+        },
+        "failures": {},
+        "calls": 24,
+        "input_tokens_reported": 40463,
+        "output_tokens_reported": 1788
+      },
+      "50+": {
+        "tasks": 4,
+        "named": 0,
+        "agent_matches": 0,
+        "exact_steps": 0,
+        "joint_exact": 0,
+        "earlier": 0,
+        "later": 0,
+        "median_absolute_distance_when_named": null,
+        "statuses": {
+          "insufficient_evidence": 4
+        },
+        "failures": {},
+        "calls": 22,
+        "input_tokens_reported": 45795,
+        "output_tokens_reported": 1541
+      }
+    },
+    "handoff_steps": {
+      "all": {
+        "tasks": 8,
+        "named": 1,
+        "agent_matches": 0,
+        "exact_steps": 0,
+        "joint_exact": 0,
+        "earlier": 0,
+        "later": 1,
+        "median_absolute_distance_when_named": 113,
+        "statuses": {
+          "insufficient_evidence": 7,
+          "supported_attribution": 1
+        },
+        "failures": {},
+        "calls": 48,
+        "input_tokens_reported": 78775,
+        "output_tokens_reported": 2816
+      },
+      "20-49": {
+        "tasks": 4,
+        "named": 0,
+        "agent_matches": 0,
+        "exact_steps": 0,
+        "joint_exact": 0,
+        "earlier": 0,
+        "later": 0,
+        "median_absolute_distance_when_named": null,
+        "statuses": {
+          "insufficient_evidence": 4
+        },
+        "failures": {},
+        "calls": 24,
+        "input_tokens_reported": 35662,
+        "output_tokens_reported": 1418
+      },
+      "50+": {
+        "tasks": 4,
+        "named": 1,
+        "agent_matches": 0,
+        "exact_steps": 0,
+        "joint_exact": 0,
+        "earlier": 0,
+        "later": 1,
+        "median_absolute_distance_when_named": 113,
+        "statuses": {
+          "insufficient_evidence": 3,
+          "supported_attribution": 1
+        },
+        "failures": {},
+        "calls": 24,
+        "input_tokens_reported": 43113,
+        "output_tokens_reported": 1398
+      }
+    }
+  },
+  "joint_exact_delta": {
+    "cases": 8,
+    "groups": 8,
+    "delta": 0.0,
+    "cluster_bootstrap_95": [
+      0.0,
+      0.0
+    ]
+  },
+  "revised_only_exact": 0,
+  "prior_only_exact": 0
+}

@@ -318,7 +318,7 @@ def _links(view):
     return parents
 
 
-def _run(view, name, port, timeout, usage):
+def _run(view, name, port, timeout, usage, step_selector=None):
     events = view["events"]
     if len(events) > MAX_TURNS:
         raise local.ModelError("input_limit", "The trace exceeds the backtrace turn limit.")
@@ -432,33 +432,39 @@ def _run(view, name, port, timeout, usage):
     # If an exchange is selected, explicitly adjudicate among its actual owners.
     # Otherwise restrict the origin to the walked path and neighboring actors.
     owners = {i for i in (group if group else local_turns) & candidates if i <= path[0]}
-    messages, refs = _pack(
-        view,
-        judges,
-        JUDGE,
-        {
-            "downstream_to_upstream": path,
-            "unresolved_requirement": anchor["gap"],
-            "proposed_transfers": transfers,
-            "handoff_under_review": sorted(group),
-            "proposed_handoff_reason": handoff_reason,
-        },
-        query,
-        720,
-        4,
-    )
-    origins = [k for k, r in refs.items() if int(k.split("/", 1)[0]) in owners and r["field"] != "kind"]
-    witnesses = [k for k, r in refs.items() if r["field"] != "kind"]
-    if not origins:
-        return prior._abstain("Obtain a substantive handoff record.")
-    options = {
-        "origin": _enum(["uncertain", *origins]),
-        "effect": _enum(["none", *witnesses]),
-        "mechanism": _enum(["directive", "execution", "acceptance", "abandonment", "other", "uncertain"]),
-        "reason": string(400),
-        "missing": string(220),
-    }
-    out = _ask(*args, messages, options, usage)
+    if group and step_selector:
+        decision = step_selector(view, group, owners, path, anchor["gap"], query, args, usage)
+        if decision is None:
+            return prior._abstain("The selected handoff lacks a supported origin and later consequence.")
+        out, refs = decision
+    else:
+        messages, refs = _pack(
+            view,
+            judges,
+            JUDGE,
+            {
+                "downstream_to_upstream": path,
+                "unresolved_requirement": anchor["gap"],
+                "proposed_transfers": transfers,
+                "handoff_under_review": sorted(group),
+                "proposed_handoff_reason": handoff_reason,
+            },
+            query,
+            720,
+            4,
+        )
+        origins = [k for k, r in refs.items() if int(k.split("/", 1)[0]) in owners and r["field"] != "kind"]
+        witnesses = [k for k, r in refs.items() if r["field"] != "kind"]
+        if not origins:
+            return prior._abstain("Obtain a substantive handoff record.")
+        options = {
+            "origin": _enum(["uncertain", *origins]),
+            "effect": _enum(["none", *witnesses]),
+            "mechanism": _enum(["directive", "execution", "acceptance", "abandonment", "other", "uncertain"]),
+            "reason": string(400),
+            "missing": string(220),
+        }
+        out = _ask(*args, messages, options, usage)
     if out["origin"] == "uncertain" or out["effect"] == "none" or out["mechanism"] == "uncertain":
         return prior._abstain(out["missing"])
     focal = int(out["origin"].split("/", 1)[0])
@@ -499,14 +505,15 @@ def _run(view, name, port, timeout, usage):
     return result
 
 
-def run_backtrace(view, model=None, port=11434, timeout=60):
+def run_backtrace(view, model=None, port=11434, timeout=60, *, handoff_steps=False):
+    from . import handoff_steps as steps
     usage = {
         "model": model,
         "model_calls": 0,
         "input_tokens": 0,
         "output_tokens": 0,
         "input_bytes": 0,
-        "protocol": VERSION,
+        "protocol": "handoff-step-v2" if handoff_steps else VERSION,
         "visible_turns": len(view["events"]),
         "max_hops": MAX_HOPS,
         "context_tokens": local.CONTEXT_TOKENS,
@@ -516,8 +523,10 @@ def run_backtrace(view, model=None, port=11434, timeout=60):
         "retries": 0,
         "prompt_sha256": local._digest([ANCHOR, WALK, EXCHANGE, JUDGE]),
     }
+    if handoff_steps:
+        usage["prompt_sha256"] = local._digest([ANCHOR, WALK, EXCHANGE, JUDGE, steps.SELECT, steps.VERIFY])
     try:
-        return _run(view, model, port, timeout, usage), usage
+        return _run(view, model, port, timeout, usage, steps.adjudicate if handoff_steps else None), usage
     except local.ModelError as exc:
         category, message = exc.category, str(exc)
     except TimeoutError:

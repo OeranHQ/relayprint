@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "experiment_id": "handoff-backtrace-long-v1-backtrace",
+  "dataset_revision": "1bcbbd96ba563400cededae6189833b8ea59dcae",
+  "manifest_sha256": "dfa4de5158a75d64e888714d4db0585e94eb199fbf1b13287d560635692e4311",
+  "python_version": "3.9.6",
+  "implementation_sha256": {
+    "evaluation.py": "6b2507bcab47f7e77acaba7e16f027498c4952bd50fc9adf6ff0567de875d6a6",
+    "evidence.py": "534776c24d22f1bf85451d19f4852ac82678e95173ecf7a79ef74f3c16c44f0f",
+    "diagnosis.py": "6b958088e7d0899b5ebb30b3d3b316c61e5315db4dcd64337e4ccc0d2ef44777",
+    "model.py": "88cb83a88e6fbbc73b67a6650a3df5378a0a99d8c005febe26af0b0d7f3372a1",
+    "first_failure.py": "7608b9de972e94148f874c06e94a15fd480db24c96f3eafb5663f81e0c18eff5",
+    "backtrace.py": "9aca4e4fbe18cf8cfec7b326c773d1a63e92ac1f19e661b247ed23d932b17c41",
+    "handoff_steps.py": "bddb6647b8d0695323883c65c826c86da080319f332b10b9aab1aec6db8bfba1"
+  },
+  "design": {
+    "profiles": {
+      "P0": {
+        "profile": "P0",
+        "opaque_service": null
+      }
+    },
+    "methods": {
+      "handoff_steps": {
+        "method": "handoff_steps",
+        "model": "qwen3:8b",
+        "port": 11543,
+        "timeout": 120
+      }
+    },
+    "bootstrap": {
+      "seed": 2401,
+      "samples": 2000
+    },
+    "record_timing": true
+  },
+  "case_count": 2,
+  "original_task_groups": 2,
+  "condition_evaluations": 2,
+  "conditions": [
+    {
+      "profile": "P0",
+      "method": "handoff_steps",
+      "cases": 2,
+      "statuses": {
+        "supported_attribution": 2
+      },
+      "operational_failures": 0,
+      "failure_types": {},
+      "attribution": {
+        "cases": 2,
+        "groups": 2,
+        "answered": 2,
+        "exact": 2,
+        "exact_agent_and_step_all_cases": 1.0,
+        "agent_accuracy": 1.0,
+        "step_accuracy": 1.0,
+        "coverage": 1.0,
+        "selective_error": 0.0
+      },
+      "profile_eligible_attribution": {
+        "cases": 2,
+        "groups": 2,
+        "answered": 2,
+        "exact": 2,
+        "exact_agent_and_step_all_cases": 1.0,
+        "agent_accuracy": 1.0,
+        "step_accuracy": 1.0,
+        "coverage": 1.0,
+        "selective_error": 0.0
+      },
+      "hidden_origin_attribution": {
+        "cases": 0,
+        "groups": 0,
+        "answered": 0,
+        "exact": 0,
+        "exact_agent_and_step_all_cases": null,
+        "agent_accuracy": null,
+        "step_accuracy": null,
+        "coverage": null,
+        "selective_error": null
+      },
+      "controls": {
+        "cases": 0,
+        "status_matches": 0,
+        "origin_claims": 0
+      },
+      "total_view_bytes": 189999,
+      "total_visible_payload_bytes": 170186,
+      "usage": {
+        "model_calls": {
+          "observed_sum": 9,
+          "cases_reporting": 2
+        },
+        "input_tokens": {
+          "observed_sum": 16394,
+          "cases_reporting": 2
+        },
+        "output_tokens": {
+          "observed_sum": 510,
+          "cases_reporting": 2
+        }
+      }
+    }
+  ],
+  "comparisons": [],
+  "results": [
+    {
+      "case": "Hand-Crafted-28",
+      "group": "05c451c8e9d91a5157acf4c96a4c02fec8f0a07fc7ef16d5f4bca1ce842b6bcf",
+      "profile": "P0",
+      "method": "handoff_steps",
+      "class": "labelled_origin",
+      "status": "supported_attribution",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "c14913faee0a3606c0b5615818a62fc9b8d3ceb08e077567c55461800f6f7034",
+      "view_bytes": 43307,
+      "visible_payload_bytes": 37944,
+      "visible_events": 32,
+      "answered": true,
+      "candidate": {
+        "event_id": "turn-8",
+        "agent": "WebSurfer"
+      },
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 4,
+        "input_tokens": 4898,
+        "output_tokens": 214,
+        "input_bytes": 20439,
+        "protocol": "handoff-step-v2",
+        "visible_turns": 32,
+        "max_hops": 3,
+        "context_tokens": 16384,
+        "output_tokens_per_call": 400,
+        "prompt_bytes_per_call": 12000,
+        "timeout_per_request": 120,
+        "retries": 0,
+        "prompt_sha256": "5898fc9403f6c7a408fa70e596f60682ecc4d85d85e12efa5c7f9d7799dbb9bf",
+        "model_metadata_sha256": "a6004a7e76abebcab216d844cadfdc68a7f16950c2c638bed02cf1136719ef65",
+        "backward_path": [
+          "turn-12",
+          "turn-10",
+          "turn-1"
+        ],
+        "focus_handoff": [
+          "turn-6",
+          "turn-8",
+          "turn-9"
+        ],
+        "handoff_step_vote": "return",
+        "handoff_step_basis": "observed_exchange_pattern",
+        "handoff_mechanism": "return",
+        "elapsed_ms": 12.46
+      },
+      "origin_visible": true,
+      "agent_match": true,
+      "event_match": true,
+      "exact_match": true,
+      "mask_effect": "applied",
+      "verified_citations": [
+        {
+          "event_id": "turn-8",
+          "field": "data.text",
+          "start": 110,
+          "end": 411
+        },
+        {
+          "event_id": "turn-9",
+          "field": "data.text",
+          "start": 425,
+          "end": 491
+        }
+      ]
+    },
+    {
+      "case": "Hand-Crafted-36",
+      "group": "4418b695cd0246458376032d1b30665127b2de281cbf634874cf1072963751b9",
+      "profile": "P0",
+      "method": "handoff_steps",
+      "class": "labelled_origin",
+      "status": "supported_attribution",
+      "failure_type": null,
+      "profile_eligible": true,
+      "view_hash": "7ba6dd4b665ebf35c4c8f8fccf9758f984faac6fe534bc994f7dcb996b5c2849",
+      "view_bytes": 146692,
+      "visible_payload_bytes": 132242,
+      "visible_events": 91,
+      "answered": true,
+      "candidate": {
+        "event_id": "turn-9",
+        "agent": "Orchestrator"
+      },
+      "usage": {
+        "model": "qwen3:8b",
+        "model_calls": 5,
+        "input_tokens": 11496,
+        "output_tokens": 296,
+        "input_bytes": 49238,
+        "protocol": "handoff-step-v2",
+        "visible_turns": 91,
+        "max_hops": 3,
+        "context_tokens": 16384,
+        "output_tokens_per_call": 400,
+        "prompt_bytes_per_call": 12000,
+        "timeout_per_request": 120,
+        "retries": 0,
+        "prompt_sha256": "5898fc9403f6c7a408fa70e596f60682ecc4d85d85e12efa5c7f9d7799dbb9bf",
+        "model_metadata_sha256": "a6004a7e76abebcab216d844cadfdc68a7f16950c2c638bed02cf1136719ef65",
+        "backward_path": [
+          "turn-88",
+          "turn-85",
+          "turn-81",
+          "turn-77"
+        ],
+        "focus_handoff": [
+          "turn-6",
+          "turn-8",
+          "turn-9"
+        ],
+        "handoff_step_vote": "follow_up",
+        "handoff_step_basis": "observed_exchange_pattern",
+        "handoff_mechanism": "follow_up",
+        "elapsed_ms": 33.22
+      },
+      "origin_visible": true,
+      "agent_match": true,
+      "event_match": true,
+      "exact_match": true,
+      "mask_effect": "applied",
+      "verified_citations": [
+        {
+          "event_id": "turn-9",
+          "field": "data.text",
+          "start": 436,
+          "end": 584
+        },
+        {
+          "event_id": "turn-10",
+          "field": "data.text",
+          "start": 0,
+          "end": 417
+        }
+      ]
+    }
+  ]
+}

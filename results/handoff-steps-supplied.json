@@ -1,0 +1,160 @@
+[
+  {
+    "case": "Hand-Crafted-21",
+    "eligible": true,
+    "group": [
+      3,
+      4,
+      5
+    ],
+    "gold": {
+      "event_id": "turn-4",
+      "agent": "WebSurfer"
+    },
+    "backtrace": {
+      "status": "insufficient_evidence",
+      "turn": null,
+      "agent": null,
+      "exact": false
+    },
+    "handoff_steps": {
+      "status": "insufficient_evidence",
+      "turn": null,
+      "agent": null,
+      "exact": false
+    }
+  },
+  {
+    "case": "Hand-Crafted-25",
+    "eligible": false
+  },
+  {
+    "case": "Hand-Crafted-17",
+    "eligible": true,
+    "group": [
+      6,
+      8,
+      9
+    ],
+    "gold": {
+      "event_id": "turn-8",
+      "agent": "WebSurfer"
+    },
+    "backtrace": {
+      "status": "insufficient_evidence",
+      "turn": null,
+      "agent": null,
+      "exact": false
+    },
+    "handoff_steps": {
+      "status": "insufficient_evidence",
+      "turn": null,
+      "agent": null,
+      "exact": false
+    }
+  },
+  {
+    "case": "Hand-Crafted-16",
+    "eligible": false
+  },
+  {
+    "case": "Hand-Crafted-23",
+    "eligible": true,
+    "group": [
+      6,
+      8,
+      9
+    ],
+    "gold": {
+      "event_id": "turn-8",
+      "agent": "WebSurfer"
+    },
+    "backtrace": {
+      "status": "insufficient_evidence",
+      "turn": null,
+      "agent": null,
+      "exact": false
+    },
+    "handoff_steps": {
+      "status": "insufficient_evidence",
+      "turn": null,
+      "agent": null,
+      "exact": false
+    }
+  },
+  {
+    "case": "Hand-Crafted-13",
+    "eligible": true,
+    "group": [
+      10,
+      12,
+      13
+    ],
+    "gold": {
+      "event_id": "turn-12",
+      "agent": "WebSurfer"
+    },
+    "backtrace": {
+      "status": "insufficient_evidence",
+      "turn": null,
+      "agent": null,
+      "exact": false
+    },
+    "handoff_steps": {
+      "status": "supported_attribution",
+      "turn": "turn-10",
+      "agent": "Orchestrator",
+      "exact": false
+    }
+  },
+  {
+    "case": "Hand-Crafted-50",
+    "eligible": true,
+    "group": [
+      3,
+      5,
+      6
+    ],
+    "gold": {
+      "event_id": "turn-5",
+      "agent": "WebSurfer"
+    },
+    "backtrace": {
+      "status": "supported_attribution",
+      "turn": "turn-3",
+      "agent": "Orchestrator",
+      "exact": false
+    },
+    "handoff_steps": {
+      "status": "insufficient_evidence",
+      "turn": null,
+      "agent": null,
+      "exact": false
+    }
+  },
+  {
+    "case": "Hand-Crafted-15",
+    "eligible": true,
+    "group": [
+      6,
+      8,
+      9
+    ],
+    "gold": {
+      "event_id": "turn-8",
+      "agent": "WebSurfer"
+    },
+    "backtrace": {
+      "status": "insufficient_evidence",
+      "turn": null,
+      "agent": null,
+      "exact": false
+    },
+    "handoff_steps": {
+      "status": "insufficient_evidence",
+      "turn": null,
+      "agent": null,
+      "exact": false
+    }
+  }
+]

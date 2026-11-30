@@ -1,0 +1,104 @@
+{
+  "experiment_id": "handoff-step-v2",
+  "revision": "1bcbbd96ba563400cededae6189833b8ea59dcae",
+  "prior_locks": {
+    "heldout-lock.json": "7c4104f94d61ee3cab243009cb844a595354d5cff5c1d4aeede71b5fabae71cb",
+    "first-failure-lock.json": "e8934f80e428fea84e7546a4f1aed48189494a85b0f0b98204518e3592f7d6a3",
+    "backtrace-split.json": "157460751901eddb759b49c350f9b160cd8d10e728ba3008973b3e08aa1d624b"
+  },
+  "counts": {
+    "exposed": 99,
+    "shorter_than_20": 70,
+    "unresolved_gold": 1
+  },
+  "eligible_groups": {
+    "20-49": 6,
+    "50+": 8
+  },
+  "cases": [
+    {
+      "id": "Hand-Crafted-21",
+      "source": "Who&When/Hand-Crafted/21.json",
+      "path": "Hand-Crafted-21.json",
+      "format": "who_when",
+      "sha256": "0215ea92ce246cd4cbb214ada17a460b75f50ad62aaae4cb0248f4298f831b4a",
+      "group": "2d94423bd7a33df27481e088525f6d1ae9ef49541a2fcc692a56bfb417e3bbd6",
+      "turns": 25,
+      "band": "20-49"
+    },
+    {
+      "id": "Hand-Crafted-25",
+      "source": "Who&When/Hand-Crafted/25.json",
+      "path": "Hand-Crafted-25.json",
+      "format": "who_when",
+      "sha256": "6552252eb5b7eb38a25cf01f7a4501d3f961b7ae64a6ce084b278c0453ba2309",
+      "group": "f7ed797fae688c94da05fb22f9202098978f243ae71a2e57406f5e2168fbd8c2",
+      "turns": 20,
+      "band": "20-49"
+    },
+    {
+      "id": "Hand-Crafted-17",
+      "source": "Who&When/Hand-Crafted/17.json",
+      "path": "Hand-Crafted-17.json",
+      "format": "who_when",
+      "sha256": "639f2790cf86f095d28ae42d4c39c4961befcb97169ef6ff7e546438dba14fc4",
+      "group": "48068e0b416bcd80adccaa4aec7e620c4bde8eae4a7e2d60c0eb1e108d84c38b",
+      "turns": 37,
+      "band": "20-49"
+    },
+    {
+      "id": "Hand-Crafted-16",
+      "source": "Who&When/Hand-Crafted/16.json",
+      "path": "Hand-Crafted-16.json",
+      "format": "who_when",
+      "sha256": "97974208fbd774ad3ad20ddba7c9aa1932ec32e8649022f8695c59ecb9b662b6",
+      "group": "4c807788a3f8e8bf12cf8473461043415d68e0366666b62a5fa35b779c78aa3e",
+      "turns": 21,
+      "band": "20-49"
+    },
+    {
+      "id": "Hand-Crafted-23",
+      "source": "Who&When/Hand-Crafted/23.json",
+      "path": "Hand-Crafted-23.json",
+      "format": "who_when",
+      "sha256": "d0dce64eae80ae4ec7d9203782e4337ec25fdafda1b698312a8438c46ef3d298",
+      "group": "9e961460efcd68ddc3496e2ce2757b7b8b0679ea47a8055ffeb07aea0016e31c",
+      "turns": 74,
+      "band": "50+"
+    },
+    {
+      "id": "Hand-Crafted-13",
+      "source": "Who&When/Hand-Crafted/13.json",
+      "path": "Hand-Crafted-13.json",
+      "format": "who_when",
+      "sha256": "4e037e79ff876b0437618e4f352d802c940613d3ef4776a7971bbfa49f3fb4be",
+      "group": "97391ec8230aa29e6bb8c985270422e195b4b38b130398830e2f2d37348b335c",
+      "turns": 53,
+      "band": "50+"
+    },
+    {
+      "id": "Hand-Crafted-50",
+      "source": "Who&When/Hand-Crafted/50.json",
+      "path": "Hand-Crafted-50.json",
+      "format": "who_when",
+      "sha256": "e7c89181a522039458217e67598de413e1d197ea166170756ee52ac85d79e993",
+      "group": "9edb55e32101a8d46d662e9d50fc4e6702671885600e763e496885959dbeafc1",
+      "turns": 113,
+      "band": "50+"
+    },
+    {
+      "id": "Hand-Crafted-15",
+      "source": "Who&When/Hand-Crafted/15.json",
+      "path": "Hand-Crafted-15.json",
+      "format": "who_when",
+      "sha256": "a26e1e77b3315335ed37e6ad63d5313ddabb35424d40c7aab2517c668ee16f4c",
+      "group": "28509a39c1be2f39ad59c0d2dd4d938321c6a14ceef32adfacdccbad79d210d1",
+      "turns": 129,
+      "band": "50+"
+    }
+  ],
+  "manifest_sha256": {
+    "backtrace": "e0d08e844eb2614f2cc53233f806aee786d0853d79aa238fda9d047902132e06",
+    "handoff_steps": "807d83ca5712096c4ded280b4c6c0c07f0d4953b25e43bdeca7adcfb0a6db43f"
+  }
+}
